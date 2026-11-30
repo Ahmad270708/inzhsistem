@@ -917,7 +917,7 @@
                 <div>
                   <div class="font-mono text-[11px] text-[#929AA5] uppercase mb-1">Мессенджеры</div>
                   <div class="flex items-center gap-4 font-semibold">
-                    <a href="#contacts" class="text-white hover:text-[#D44D1B] transition-colors">Telegram</a>
+                    <a href="https://t.me/inzhsistem_admin_bot" target="_blank" rel="noopener" class="tg-direct-link text-white hover:text-[#D44D1B] transition-colors">Написать в Telegram</a>
                     <span class="text-[#262E3B]">|</span>
                     <a href="#contacts" class="text-white hover:text-[#D44D1B] transition-colors">WhatsApp</a>
                   </div>
@@ -1053,6 +1053,7 @@
           <button type="submit" class="w-full py-3 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm font-semibold rounded-sm transition-colors cursor-pointer">
             Отправить запрос инженеру
           </button>
+          <a href="https://t.me/inzhsistem_admin_bot" target="_blank" rel="noopener" class="tg-direct-link block w-full text-center py-2.5 border border-[#262E3B] hover:border-[#D44D1B] text-[#12161C] text-xs font-semibold rounded-sm transition-colors">Написать в Telegram</a>
         </form>
 
         <div id="modalSuccess" class="hidden py-4">
@@ -1433,6 +1434,7 @@
     <input id="chat-input" type="text" placeholder="Ваш вопрос..." autocomplete="off" required />
     <button id="chat-send" type="submit">→</button>
   </form>
+  <a href="https://t.me/inzhsistem_admin_bot" target="_blank" rel="noopener" class="tg-direct-link" style="display:block;text-align:center;padding:8px;background:#1B2028;border-top:1px solid #2A303B;color:#F97316;font-size:12px;font-weight:600;text-decoration:none;">Написать в Telegram →</a>
 </div>
 
 <script>
@@ -1460,6 +1462,9 @@
 
   const sessionId = localStorage.getItem("inzh_chat_id") || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
   localStorage.setItem("inzh_chat_id", sessionId);
+  const tgCode = localStorage.getItem("inzh_tg_code") || Math.random().toString(36).slice(2, 8);
+  localStorage.setItem("inzh_tg_code", tgCode);
+  document.querySelectorAll(".tg-direct-link").forEach(el => { el.href = "https://t.me/inzhsistem_admin_bot?start=tg_" + tgCode; });
 
   const chatBtn = document.getElementById("chat-btn");
   const chatBox = document.getElementById("chat-box");
