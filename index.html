@@ -1308,5 +1308,130 @@
       }
     });
   </script>
+<!-- === ИНТЕГРАЦИЯ С TELEGRAM-БОТОМ И ОНЛАЙН-ЧАТ === -->
+<style>
+  #chat-btn {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+    background: #F97316; color: #0F1115; border: none; border-radius: 4px;
+    padding: 12px 18px; font-family: inherit; font-weight: 700; font-size: 14px;
+    cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  #chat-box {
+    display: none; position: fixed; right: 20px; bottom: 76px; z-index: 9999;
+    width: 330px; max-width: calc(100vw - 40px); height: 420px;
+    background: #14171C; border: 1px solid #2A303B; border-radius: 6px;
+    flex-direction: column; overflow: hidden; box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+  }
+  #chat-head {
+    background: #1B2028; padding: 12px 14px; border-bottom: 1px solid #2A303B;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #F3F4F6; font-weight: 600; font-size: 14px;
+  }
+  #chat-msgs {
+    flex: 1; padding: 12px; overflow-y: auto; display: flex;
+    flex-direction: column; gap: 8px; font-size: 13px;
+  }
+  .c-msg { max-width: 82%; padding: 8px 11px; border-radius: 4px; line-height: 1.4; }
+  .c-client { align-self: flex-end; background: #F97316; color: #0F1115; font-weight: 500; }
+  .c-admin { align-self: flex-start; background: #232933; color: #E5E7EB; border: 1px solid #323A46; }
+  #chat-form { display: flex; border-top: 1px solid #2A303B; }
+  #chat-input {
+    flex: 1; background: #0F1115; border: none; color: #fff;
+    padding: 12px; font-size: 13px; outline: none;
+  }
+  #chat-send {
+    background: #F97316; color: #0F1115; border: none; padding: 0 16px;
+    font-weight: 700; cursor: pointer;
+  }
+</style>
+
+<button id="chat-btn">Чат с инженером</button>
+<div id="chat-box">
+  <div id="chat-head">
+    <span>Инженер онлайн</span>
+    <span id="chat-close" style="cursor:pointer;opacity:0.7;">✕</span>
+  </div>
+  <div id="chat-msgs">
+    <div class="c-msg c-admin">Здравствуйте! Подскажите тип объекта и какие системы нужны — ответим в течение 5 минут.</div>
+  </div>
+  <form id="chat-form">
+    <input id="chat-input" type="text" placeholder="Ваш вопрос..." autocomplete="off" required />
+    <button id="chat-send" type="submit">→</button>
+  </form>
+</div>
+
+<script>
+  const API_URL = "https://inzhsistem-bot.farruh270707.workers.dev";
+
+  window.SITE_CONFIG = {};
+  fetch(`${API_URL}/api/config`)
+    .then(r => r.json())
+    .then(cfg => {
+      window.SITE_CONFIG = cfg;
+      document.querySelectorAll('a[href^="tel:"]').forEach(el => {
+        el.href = `tel:${cfg.phone.replace(/[^+\d]/g, '')}`;
+        el.textContent = cfg.phone;
+      });
+    })
+    .catch(() => {});
+
+  window.sendLeadToBot = async function(payload) {
+    await fetch(`${API_URL}/api/lead`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  };
+
+  const sessionId = localStorage.getItem("inzh_chat_id") || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+  localStorage.setItem("inzh_chat_id", sessionId);
+
+  const chatBtn = document.getElementById("chat-btn");
+  const chatBox = document.getElementById("chat-box");
+  const chatMsgs = document.getElementById("chat-msgs");
+  const chatInput = document.getElementById("chat-input");
+  let pollTimer = null;
+
+  function renderChat(history) {
+    if (!history || !history.length) return;
+    chatMsgs.innerHTML = history.map(m =>
+      `<div class="c-msg ${m.from === 'client' ? 'c-client' : 'c-admin'}">${m.text.replace(/</g, '&lt;')}</div>`
+    ).join("");
+    chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  }
+
+  async function pollChat() {
+    try {
+      const r = await fetch(`${API_URL}/api/chat/poll?sessionId=${sessionId}`);
+      const d = await r.json();
+      renderChat(d.history);
+    } catch {}
+  }
+
+  chatBtn.onclick = () => {
+    const open = chatBox.style.display === "flex";
+    chatBox.style.display = open ? "none" : "flex";
+    if (!open) { pollChat(); pollTimer = setInterval(pollChat, 3500); }
+    else clearInterval(pollTimer);
+  };
+  document.getElementById("chat-close").onclick = () => {
+    chatBox.style.display = "none"; clearInterval(pollTimer);
+  };
+
+  document.getElementById("chat-form").onsubmit = async (e) => {
+    e.preventDefault();
+    const text = chatInput.value.trim();
+    if (!text) return;
+    chatInput.value = "";
+    const r = await fetch(`${API_URL}/api/chat/send`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId, text })
+    });
+    const d = await r.json();
+    renderChat(d.history);
+  };
+</script>
+
 </body>
 </html>
