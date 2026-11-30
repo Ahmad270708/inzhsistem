@@ -1205,12 +1205,66 @@
       }
     }
 
+    async function submitLead(form, payload, onSuccess) {
+      const btn = form.querySelector('button[type="submit"]');
+      const origText = btn ? btn.textContent : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Отправка...';
+      }
+      try {
+        const res = await fetch('https://inzhsistem-bot.farruh270707.workers.dev/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        form.reset();
+        onSuccess();
+      } catch (err) {
+        alert('Не удалось отправить заявку. Попробуйте ещё раз или напишите в чат.');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+    }
+
     document.getElementById('calcForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      document.getElementById('calcStep4').classList.add('hidden');
-      document.getElementById('calcNavFooter').classList.add('hidden');
-      document.getElementById('calcSuccess').classList.remove('hidden');
-      document.getElementById('calcProgressBar').style.width = '100%';
+      const objType = document.querySelector('input[name="objType"]:checked')?.value || 'Не указано';
+      const systems = Array.from(document.querySelectorAll('input[name="systems"]:checked')).map((el) => el.value);
+      const stage = document.querySelector('input[name="objStage"]:checked')?.value || '';
+      const areaVal = parseInt(areaSlider.value, 10);
+      const timeline = document.getElementById('sumTimeline').textContent;
+      const cfg = window.SITE_CONFIG || {};
+      const est = [];
+      if (systems.some(s => s.includes('Видео')) && cfg.price_cctv) est.push(`Видео: от ${cfg.price_cctv} ₽/кам.`);
+      if (systems.some(s => s.includes('пожар') || s.includes('АПС')) && cfg.price_fire) est.push(`АПС: ~${(areaVal * cfg.price_fire).toLocaleString('ru-RU')} ₽`);
+      if (systems.some(s => s.includes('СКУД')) && cfg.price_skud) est.push(`СКУД: от ${cfg.price_skud} ₽/точка`);
+      const details = [
+        `Объект: ${objType}`,
+        `Площадь: ${formatArea(areaVal)} (${stage})`,
+        `Системы: ${systems.join(', ') || '—'}`,
+        `Срок: ${timeline}`,
+        est.length ? `Ориентир: ${est.join('; ')}` : ''
+      ].filter(Boolean).join(' | ');
+
+      submitLead(e.target, {
+        source: 'Калькулятор сметы',
+        name: document.getElementById('calcName').value.trim(),
+        phone: document.getElementById('calcContact').value.trim(),
+        details,
+        comment: ''
+      }, () => {
+        document.getElementById('calcStep4').classList.add('hidden');
+        document.getElementById('calcNavFooter').classList.add('hidden');
+        const successEl = document.getElementById('calcSuccess');
+        successEl.querySelector('h3').textContent = 'Заявка принята! Инженер свяжется с вами в ближайшее время';
+        successEl.classList.remove('hidden');
+        document.getElementById('calcProgressBar').style.width = '100%';
+      });
     });
 
     function resetCalculator() {
@@ -1250,8 +1304,18 @@
     // ---------- Footer Form ----------
     document.getElementById('footerForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      document.getElementById('footerForm').classList.add('hidden');
-      document.getElementById('footerFormSuccess').classList.remove('hidden');
+      submitLead(e.target, {
+        source: 'Форма в подвале',
+        name: document.getElementById('fName').value.trim(),
+        phone: document.getElementById('fPhone').value.trim(),
+        comment: document.getElementById('fComment').value.trim(),
+        details: 'Заявка на выезд инженера'
+      }, () => {
+        document.getElementById('footerForm').classList.add('hidden');
+        const successEl = document.getElementById('footerFormSuccess');
+        successEl.querySelector('.text-base').textContent = 'Заявка принята! Инженер свяжется с вами в ближайшее время.';
+        successEl.classList.remove('hidden');
+      });
     });
 
     // ---------- Modals (Callback & Privacy) ----------
@@ -1288,8 +1352,19 @@
 
     document.getElementById('modalForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      document.getElementById('modalForm').classList.add('hidden');
-      document.getElementById('modalSuccess').classList.remove('hidden');
+      const source = document.getElementById('modalSource').value.trim() || 'Модальное окно';
+      submitLead(e.target, {
+        source,
+        name: document.getElementById('mName').value.trim(),
+        phone: document.getElementById('mContact').value.trim(),
+        comment: document.getElementById('mDesc').value.trim(),
+        details: source
+      }, () => {
+        document.getElementById('modalForm').classList.add('hidden');
+        const successEl = document.getElementById('modalSuccess');
+        successEl.querySelector('h4').textContent = 'Заявка принята! Инженер свяжется с вами в ближайшее время';
+        successEl.classList.remove('hidden');
+      });
     });
 
     // Close modals on backdrop click
