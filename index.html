@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИНЖСИСТЕМ — Слаботочные системы, АПС и видеонаблюдение под ключ</title>
+  <meta name="description" content="Проектирование и монтаж слаботочных систем, пожарной сигнализации (АПС, СОУЭ), видеонаблюдения и СКУД для новостроек, коммерческих и частных объектов." />
+
+  <!-- Google Fonts: Manrope & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            graphite: {
+              DEFAULT: '#12161C',
+              light: '#1B212B',
+              border: '#262E3B',
+            },
+            concrete: '#F4F5F7',
+            borderline: '#DCE1E7',
+            charcoal: '#1A2029',
+            slate muted: '#5A6575',
+            signal: {
+              DEFAULT: '#D44D1B',
+              hover: '#B83E12',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle architectural blueprint grid for dark sections */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Fine technical grid for project schematic headers */
+    .schematic-grid {
+      background-image:
+        linear-gradient(to right, rgba(220, 225, 231, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(220, 225, 231, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Custom industrial range slider */
+    input[type="range"].eng-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #DCE1E7;
+      outline: none;
+      border-radius: 2px;
+    }
+    input[type="range"].eng-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      background: #D44D1B;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(18, 22, 28, 0.3);
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    input[type="range"].eng-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      background: #D44D1B;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(18, 22, 28, 0.3);
+      cursor: pointer;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#1A2029] font-sans antialiased selection:bg-[#D44D1B] selection:text-white overflow-x-hidden">
+
+  <!-- ==================== 1. STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#DCE1E7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Brand Mark -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-9 h-9 bg-[#12161C] flex items-center justify-center rounded-sm shrink-0 group-hover:bg-[#D44D1B] transition-colors">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+              <path d="M14 17.5h7M17.5 14v7" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="text-base sm:text-lg font-extrabold tracking-tight text-[#12161C]">ИНЖСИСТЕМ</div>
+            <div class="text-[11px] font-medium text-[#5A6575] tracking-wide">Слаботочные системы и безопасность</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#1A2029]">
+          <a href="#services" class="hover:text-[#D44D1B] transition-colors">Услуги</a>
+          <a href="#segments" class="hover:text-[#D44D1B] transition-colors">Застройщикам</a>
+          <a href="#projects" class="hover:text-[#D44D1B] transition-colors">Объекты</a>
+          <a href="#calculator" class="hover:text-[#D44D1B] transition-colors">Расчёт сметы</a>
+          <a href="#contacts" class="hover:text-[#D44D1B] transition-colors">Контакты</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="hidden md:flex items-center gap-5">
+          <a href="tel:+79990000000" class="font-mono text-sm font-semibold text-[#12161C] hover:text-[#D44D1B] transition-colors">
+            +7 (999) 000-00-00
+          </a>
+          <button
+            type="button"
+            onclick="openCallbackModal('Вызов инженера из шапки сайта')"
+            class="px-4 py-2.5 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm font-semibold rounded-sm transition-colors cursor-pointer"
+          >
+            Вызвать инженера
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Открыть меню"
+          class="lg:hidden p-2 text-[#12161C] border border-[#DCE1E7] rounded-sm hover:bg-[#F4F5F7]"
+        >
+          <svg id="menuIconOpen" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#DCE1E7] bg-white">
+      <div class="px-4 py-5 space-y-4">
+        <nav class="flex flex-col space-y-3 text-base font-semibold text-[#1A2029]">
+          <a href="#services" class="mobile-nav-link py-1 hover:text-[#D44D1B]">Услуги</a>
+          <a href="#segments" class="mobile-nav-link py-1 hover:text-[#D44D1B]">Застройщикам</a>
+          <a href="#projects" class="mobile-nav-link py-1 hover:text-[#D44D1B]">Объекты</a>
+          <a href="#calculator" class="mobile-nav-link py-1 hover:text-[#D44D1B]">Расчёт сметы</a>
+          <a href="#contacts" class="mobile-nav-link py-1 hover:text-[#D44D1B]">Контакты</a>
+        </nav>
+        <div class="pt-4 border-t border-[#DCE1E7] flex flex-col gap-3">
+          <a href="tel:+79990000000" class="font-mono text-base font-semibold text-[#12161C]">+7 (999) 000-00-00</a>
+          <button
+            type="button"
+            onclick="openCallbackModal('Вызов инженера (мобильное меню)')"
+            class="w-full py-3 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm font-semibold rounded-sm transition-colors"
+          >
+            Вызвать инженера
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative bg-[#12161C] text-white blueprint-grid border-b border-[#262E3B]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12 lg:pt-24 lg:pb-20">
+        <div class="max-w-4xl">
+          <!-- Monospace Eyebrow -->
+          <div class="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] tracking-wider text-[#B4BCC8] uppercase mb-6">
+            <span class="w-2 h-2 bg-[#D44D1B] inline-block shrink-0"></span>
+            <span>МОНТАЖ И ПУСКОНАЛАДКА · НОВОСТРОЙКИ · КОММЕРЦИЯ · ЧАСТНЫЕ ОБЪЕКТЫ</span>
+          </div>
+
+          <!-- H1 -->
+          <h1 class="text-3xl sm:text-4xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12] text-white mb-6">
+            Проектирование и монтаж слаботочных систем, пожарной сигнализации и видеонаблюдения
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-[#B4BCC8] leading-relaxed max-w-3xl mb-10">
+            Берём на себя полный цикл: от прокладки кабельных трасс в строящихся ЖК до запуска видеонаблюдения в офисе или магазине. Работаем по договору, готовим исполнительную документацию и сдаём объекты технадзору и МЧС.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="#calculator"
+              class="inline-flex items-center justify-center px-7 py-4 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm sm:text-base font-semibold rounded-sm transition-colors"
+            >
+              Рассчитать стоимость
+              <svg class="w-4 h-4 ml-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <button
+              type="button"
+              onclick="openCallbackModal('Обсудить объект с инженером (Hero)')"
+              class="inline-flex items-center justify-center px-7 py-4 border border-white/30 hover:border-white text-white text-sm sm:text-base font-semibold rounded-sm transition-colors cursor-pointer"
+            >
+              Обсудить объект с инженером
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Technical Strip (4 bordered cells) -->
+        <div class="mt-14 lg:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#262E3B] bg-[#12161C]/90">
+          <div class="p-5 border-b sm:border-b lg:border-b-0 sm:border-r border-[#262E3B]">
+            <div class="font-mono text-xs text-[#D44D1B] mb-1.5">01 / ДОКУМЕНТЫ</div>
+            <div class="text-sm font-bold text-white">Работа по договору · НДС / УСН</div>
+          </div>
+          <div class="p-5 border-b lg:border-b-0 lg:border-r border-[#262E3B]">
+            <div class="font-mono text-xs text-[#D44D1B] mb-1.5">02 / ОТЧЁТНОСТЬ</div>
+            <div class="text-sm font-bold text-white">Исполнительная документация · КС-2, КС-3</div>
+          </div>
+          <div class="p-5 border-b sm:border-b-0 sm:border-r border-[#262E3B]">
+            <div class="font-mono text-xs text-[#D44D1B] mb-1.5">03 / ПРИЁМКА</div>
+            <div class="text-sm font-bold text-white">Сдача проверок · Технадзор и МЧС</div>
+          </div>
+          <div class="p-5">
+            <div class="font-mono text-xs text-[#D44D1B] mb-1.5">04 / ОБЯЗАТЕЛЬСТВА</div>
+            <div class="text-sm font-bold text-white">Гарантия на монтаж · от 24 месяцев</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TWO-TRACK SEGMENT SECTION ==================== -->
+    <section id="segments" class="py-16 lg:py-24 bg-[#F4F5F7] border-b border-[#DCE1E7]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 lg:mb-14">
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#D44D1B] mb-2">СЕГМЕНТЫ РАБОТЫ</div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#12161C]">
+            Работаем с объектами любого масштаба
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Card 01 -->
+          <div class="bg-white border border-[#DCE1E7] p-6 sm:p-8 lg:p-10 flex flex-col justify-between rounded-sm">
+            <div>
+              <div class="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-[#DCE1E7]">
+                <span class="font-mono text-sm font-semibold text-[#12161C]">01</span>
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider px-2.5 py-1 bg-[#12161C] text-white rounded-sm">
+                  Застройщикам и генподрядчикам
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-[#12161C] mb-4">
+                Крупные объекты и новостройки
+              </h3>
+              <p class="text-sm text-[#5A6575] mb-6 leading-relaxed">
+                Выполняем подрядные работы в строящихся многоквартирных домах, жилых комплексах, логистических центрах и на производствах.
+              </p>
+              <ul class="space-y-3 text-sm text-[#1A2029]">
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
+                  <span>Прокладка магистральных стояков и кабельных лотков на этапе строительства</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
+                  <span>Монтаж АПС, СОУЭ, IP-домофонии и видеонаблюдения в МОП и дворах</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
+                  <span>Строгое соблюдение графика СМР, работа бригадами без срывов сроков</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
+                  <span>Полный комплект исполнительной документации (ИД), закрытие КС-2/КС-3, безналичный расчёт</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-6 border-t border-[#DCE1E7]">
+              <button
+                type="button"
+                onclick="openCallbackModal('Запрос для застройщика / крупного объекта')"
+                class="inline-flex items-center text-sm font-bold text-[#D44D1B] hover:text-[#B83E12] transition-colors cursor-pointer"
+              >
+                Отправить проект или ТЗ на расчёт
+                <svg class="w-4 h-4 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 02 -->
+          <div class="bg-white border border-[#DCE1E7] p-6 sm:p-8 lg:p-10 flex flex-col justify-between rounded-sm">
+            <div>
+              <div class="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-[#DCE1E7]">
+                <span class="font-mono text-sm font-semibold text-[#12161C]">02</span>
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider px-2.5 py-1 bg-[#F4F5F7] text-[#1A2029] border border-[#DCE1E7] rounded-sm">
+                  Офисы, магазины, дома
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-[#12161C] mb-4">
+                Малый бизнес и частные объекты
+              </h3>
+              <p class="text-sm text-[#5A6575] mb-6 leading-relaxed">
+                Оперативно оснащаем торговые точки, офисы, пункты выдачи, автосервисы и частные коттеджи надёжными системами безопасности.
+              </p>
+              <ul class="space-y-3 text-sm text-[#1A2029]">
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
+                  <span>Выезд инженера на осмотр и подготовка понятной сметы за 24 часа</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
+                  <span>Аккуратный монтаж за 1–2 дня без пыли и штробления при готовом ремонте</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
+                  <span>Настройка удалённого просмотра камер и архива со смартфона</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
+                  <span>Фиксированная цена в договоре без скрытых доплат после начала работ</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-6 border-t border-[#DCE1E7]">
+              <button
+                type="button"
+                onclick="openCallbackModal('Запрос для малого бизнеса / частного объекта')"
+                class="inline-flex items-center text-sm font-bold text-[#D44D1B] hover:text-[#B83E12] transition-colors cursor-pointer"
+              >
+                Вызвать инженера на объект
+                <svg class="w-4 h-4 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SERVICES SECTION ==================== -->
+    <section id="services" class="py-16 lg:py-24 bg-white border-b border-[#DCE1E7]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 lg:mb-14 gap-4">
+          <div>
+            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#D44D1B] mb-2">КОМПЕТЕНЦИИ</div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#12161C]">
+              Основные направления
+            </h2>
+          </div>
+          <p class="text-sm text-[#5A6575] max-w-md">
+            Соблюдаем требования СП, ГОСТ и регламенты производителей оборудования. Поставляем сертифицированные комплектующие.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#DCE1E7]">
+          <!-- Service 01 -->
+          <div class="p-6 sm:p-8 lg:p-10 border-r border-b border-[#DCE1E7] hover:bg-[#F4F5F7]/60 transition-colors">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-sm font-semibold text-[#5A6575]">01</span>
+              <svg class="w-7 h-7 text-[#12161C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-3">
+              Пожарная сигнализация (АПС) и СОУЭ
+            </h3>
+            <p class="text-sm text-[#5A6575] leading-relaxed">
+              Проектирование, монтаж дымовых и тепловых извещателей, речевое оповещение о пожаре, пусконаладка, регламентное техническое обслуживание и подготовка объектов к проверкам МЧС.
+            </p>
+          </div>
+
+          <!-- Service 02 -->
+          <div class="p-6 sm:p-8 lg:p-10 border-r border-b border-[#DCE1E7] hover:bg-[#F4F5F7]/60 transition-colors">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-sm font-semibold text-[#5A6575]">02</span>
+              <svg class="w-7 h-7 text-[#12161C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 7h13l5 4v6h-5l-3-2H3V7z" />
+                <circle cx="8" cy="11" r="1.5" />
+                <path d="M16 11v4" />
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-3">
+              Видеонаблюдение (IP / AHD)
+            </h3>
+            <p class="text-sm text-[#5A6575] leading-relaxed">
+              Уличные и внутренние камеры высокого разрешения, контроль периметра, подъездов, паркингов и кассовых зон. Сборка видеорегистраторов (NVR) с нужной глубиной архива и настройка доступа со смартфона.
+            </p>
+          </div>
+
+          <!-- Service 03 -->
+          <div class="p-6 sm:p-8 lg:p-10 border-r border-b border-[#DCE1E7] hover:bg-[#F4F5F7]/60 transition-colors">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-sm font-semibold text-[#5A6575]">03</span>
+              <svg class="w-7 h-7 text-[#12161C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="4" y="3" width="16" height="6" />
+                <rect x="4" y="15" width="16" height="6" />
+                <path d="M8 6h2M8 18h2M12 9v6" />
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-3">
+              Слаботочные сети и СКС
+            </h3>
+            <p class="text-sm text-[#5A6575] leading-relaxed">
+              Прокладка кабельных трасс, лотков и магистралей, сборка, расключение и маркировка телекоммуникационных шкафов, построение локальных сетей и бесшовного Wi-Fi для офисов и складов.
+            </p>
+          </div>
+
+          <!-- Service 04 -->
+          <div class="p-6 sm:p-8 lg:p-10 border-r border-b border-[#DCE1E7] hover:bg-[#F4F5F7]/60 transition-colors">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-sm font-semibold text-[#5A6575]">04</span>
+              <svg class="w-7 h-7 text-[#12161C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="5" y="3" width="14" height="18" />
+                <circle cx="12" cy="10" r="2.5" />
+                <path d="M9 17h6" />
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-3">
+              СКУД и домофония
+            </h3>
+            <p class="text-sm text-[#5A6575] leading-relaxed">
+              Многоабонентские IP-домофоны в новостройках, электромагнитные и электромеханические замки, турникеты, системы учёта рабочего времени и автоматизация шлагбаумов.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE MULTI-STEP CALCULATOR ==================== -->
+    <section id="calculator" class="py-16 lg:py-24 bg-[#F4F5F7] border-b border-[#DCE1E7]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 lg:mb-10">
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#D44D1B] mb-2">КАЛЬКУЛЯТОР ОБЪЕКТА</div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#12161C]">
+            Предварительный расчёт сметы
+          </h2>
+          <p class="text-sm text-[#5A6575] mt-2">
+            Ответьте на 4 вопроса — инженер подготовит предварительный расчёт стоимости оборудования и монтажа.
+          </p>
+        </div>
+
+        <div class="bg-white border border-[#DCE1E7] rounded-sm overflow-hidden">
+          <!-- Progress Bar Header -->
+          <div class="bg-[#12161C] text-white px-6 py-4 flex items-center justify-between">
+            <div class="font-mono text-xs uppercase tracking-wider text-[#B4BCC8]">
+              ШАГ <span id="calcStepNum" class="text-white font-semibold">01</span> / 04
+            </div>
+            <div class="w-40 sm:w-56 h-1.5 bg-[#262E3B] rounded-sm overflow-hidden">
+              <div id="calcProgressBar" class="h-full bg-[#D44D1B] transition-all duration-300" style="width: 25%"></div>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 lg:p-10">
+            <!-- STEP 1: Object Type -->
+            <div id="calcStep1" class="calc-step">
+              <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-5">1. Выберите тип объекта</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="calc-option-card cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
+                  <input type="radio" name="objType" value="Новостройка / МКД" class="mt-1 accent-[#D44D1B]" checked />
+                  <div>
+                    <div class="font-bold text-sm text-[#12161C]">Новостройка / МКД</div>
+                    <div class="text-xs text-[#5A6575] mt-0.5">Жилые комплексы, подъезды, МОП, паркинги</div>
+                  </div>
+                </label>
+                <label class="calc-option-card cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
+                  <input type="radio" name="objType" value="Склад / Производство" class="mt-1 accent-[#D44D1B]" />
+                  <div>
+                    <div class="font-bold text-sm text-[#12161C]">Склад / Производство</div>
+                    <div class="text-xs text-[#5A6575] mt-0.5">Ангарные помещения, КПП, зоны погрузки</div>
+                  </div>
+                </label>
+                <label class="calc-option-card cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
+                  <input type="radio" name="objType" value="Офис / Торговая точка" class="mt-1 accent-[#D44D1B]" />
+                  <div>
+                    <div class="font-bold text-sm text-[#12161C]">Офис / Торговая точка</div>
+                    <div class="text-xs text-[#5A6575] mt-0.5">Магазины, ПВЗ, бизнес-центры, клиники</div>
+                  </div>
+                </label>
+                <label class="calc-option-card cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
+                  <input type="radio" name="objType" value="Частный дом / Коттедж" class="mt-1 accent-[#D44D1B]" />
+                  <div>
+                    <div class="font-bold text-sm text-[#12161C]">Частный дом / Коттедж</div>
+                    <div class="text-xs text-[#5A6575] mt-0.5">Периметр участка, видеонаблюдение, домофон</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- STEP 2: Systems Needed -->
+            <div id="calcStep2" class="calc-step hidden">
+              <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-2">2. Какие системы необходимо смонтировать?</h3>
+              <p class="text-xs text-[#5A6575] mb-5">Можно выбрать один или несколько вариантов.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
+                  <input type="checkbox" name="systems" value="Пожарная сигнализация (АПС/СОУЭ)" class="mt-1 accent-[#D44D1B]" checked />
+                  <div>
+                    <div class="font-bold text-sm text-[#12161C]">Пожарная сигнализация (АПС/СОУЭ)</div>
+                    <div class="text-xs text-[#5A6575] mt-0.5">Датчики, оповещение, сдача МЧС</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
+                  <input type="checkbox" name="systems" value="Видеонаблюдение" class="mt-1 accent-[#D44D1B]" checked />
+                  <div>
+                    <div class="font-bold text-sm text-[#12161C]">Видеонаблюдение</div>
+                    <div class="text-xs text-[#5A6575] mt-0.5">IP/AHD камеры, архив, доступ с телефона</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
+                  <input type="checkbox" name="systems" value="Слаботочные сети (СКС)" class="mt-1 accent-[#D44D1B]" />
+                  <div>
+                    <div class="font-bold text-sm text-[#12161C]">Слаботочные сети (СКС)</div>
+                    <div class="text-xs text-[#5A6575] mt-0.5">Кабельные трассы, серверные шкафы, Wi-Fi</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
+                  <input type="checkbox" name="systems" value="СКУД и домофония" class="mt-1 accent-[#D44D1B]" />
+                  <div>
+                    <div class="font-bold text-sm text-[#12161C]">СКУД и домофония</div>
+                    <div class="text-xs text-[#5A6575] mt-0.5">IP-домофоны, замки, турникеты, КПП</div>
+                  </div>
+                </label>
+              </div>
+              <p id="step2Error" class="hidden text-xs font-semibold text-[#D44D1B] mt-3">Выберите хотя бы одну систему для продолжения.</p>
+            </div>
+
+            <!-- STEP 3: Stage & Area -->
+            <div id="calcStep3" class="calc-step hidden">
+              <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-5">3. Параметры объекта</h3>
+
+              <div class="mb-7">
+                <div class="text-xs font-mono uppercase tracking-wider text-[#5A6575] mb-3">Стадия готовности объекта</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
+                    <input type="radio" name="objStage" value="Идёт стройка / черновые работы" class="mt-1 accent-[#D44D1B]" checked />
+                    <div>
+                      <div class="font-bold text-sm text-[#12161C]">Идёт стройка / черновые работы</div>
+                      <div class="text-xs text-[#5A6575] mt-0.5">Прокладка кабеля в лотках, штробах, стояках</div>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
+                    <input type="radio" name="objStage" value="Готовое помещение с ремонтом" class="mt-1 accent-[#D44D1B]" />
+                    <div>
+                      <div class="font-bold text-sm text-[#12161C]">Готовое помещение с ремонтом</div>
+                      <div class="text-xs text-[#5A6575] mt-0.5">Аккуратный монтаж без пыли и повреждения отделки</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-mono uppercase tracking-wider text-[#5A6575]">Ориентировочная площадь объекта</span>
+                  <span id="areaReadout" class="font-mono text-base font-bold text-[#12161C]">1 200 м²</span>
+                </div>
+                <input
+                  id="areaSlider"
+                  type="range"
+                  min="50"
+                  max="10000"
+                  step="50"
+                  value="1200"
+                  class="eng-slider"
+                />
+                <div class="flex justify-between font-mono text-[11px] text-[#5A6575] mt-2">
+                  <span>50 м²</span>
+                  <span>2 500 м²</span>
+                  <span>5 000 м²</span>
+                  <span>10 000+ м²</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: Summary & Contact -->
+            <div id="calcStep4" class="calc-step hidden">
+              <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-5">4. Сводка и контакты для получения сметы</h3>
+
+              <!-- Summary Box -->
+              <div class="bg-[#F4F5F7] border border-[#DCE1E7] p-4 sm:p-5 rounded-sm mb-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                  <div>
+                    <span class="text-xs font-mono text-[#5A6575] block">ОБЪЕКТ</span>
+                    <span id="sumType" class="font-bold text-[#12161C]"></span>
+                  </div>
+                  <div>
+                    <span class="text-xs font-mono text-[#5A6575] block">ПЛОЩАДЬ И СТАДИЯ</span>
+                    <span id="sumAreaStage" class="font-bold text-[#12161C]"></span>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <span class="text-xs font-mono text-[#5A6575] block">ВЫБРАННЫЕ СИСТЕМЫ</span>
+                    <span id="sumSystems" class="font-semibold text-[#1A2029]"></span>
+                  </div>
+                  <div class="sm:col-span-2 pt-3 mt-1 border-t border-[#DCE1E7] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <span class="text-xs font-mono text-[#5A6575] block">ОРИЕНТИРОВОЧНЫЙ СРОК МОНТАЖА</span>
+                      <span id="sumTimeline" class="font-mono font-bold text-[#D44D1B]"></span>
+                    </div>
+                    <div class="text-xs text-[#5A6575]">Точная смета — после осмотра или анализа проекта</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contact Inputs -->
+              <form id="calcForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="calcName" class="block text-xs font-mono uppercase text-[#5A6575] mb-1.5">Ваше имя *</label>
+                    <input
+                      id="calcName"
+                      type="text"
+                      required
+                      placeholder="Алексей"
+                      class="w-full px-3.5 py-3 border border-[#DCE1E7] rounded-sm text-sm text-[#12161C] focus:outline-none focus:border-[#12161C]"
+                    />
+                  </div>
+                  <div>
+                    <label for="calcContact" class="block text-xs font-mono uppercase text-[#5A6575] mb-1.5">Телефон или Telegram *</label>
+                    <input
+                      id="calcContact"
+                      type="text"
+                      required
+                      placeholder="+7 (999) 000-00-00 или @username"
+                      class="w-full px-3.5 py-3 border border-[#DCE1E7] rounded-sm text-sm text-[#12161C] focus:outline-none focus:border-[#12161C]"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto px-8 py-3.5 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm font-semibold rounded-sm transition-colors cursor-pointer"
+                >
+                  Получить расчёт сметы
+                </button>
+              </form>
+            </div>
+
+            <!-- STEP SUCCESS -->
+            <div id="calcSuccess" class="hidden py-6 text-left">
+              <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#D44D1B] mb-3">
+                <span class="w-2 h-2 bg-[#D44D1B]"></span>
+                <span>ЗАЯВКА ПРИНЯТА В РАБОТУ</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-[#12161C] mb-2">Параметры объекта переданы инженеру</h3>
+              <p class="text-sm text-[#5A6575] max-w-xl leading-relaxed mb-6">
+                Уведомление с вашими параметрами мгновенно отправлено ответственному инженеру в Telegram. Мы свяжемся с вами в ближайшее рабочее время, уточним детали и подготовим предварительную смету.
+              </p>
+              <button
+                type="button"
+                onclick="resetCalculator()"
+                class="px-5 py-2.5 border border-[#DCE1E7] hover:border-[#12161C] text-xs font-mono uppercase font-semibold text-[#12161C] rounded-sm transition-colors cursor-pointer"
+              >
+                Выполнить новый расчёт
+              </button>
+            </div>
+
+            <!-- Navigation Footer (Steps 1-4) -->
+            <div id="calcNavFooter" class="mt-8 pt-6 border-t border-[#DCE1E7] flex items-center justify-between">
+              <button
+                id="calcPrevBtn"
+                type="button"
+                onclick="changeCalcStep(-1)"
+                class="invisible px-5 py-2.5 border border-[#DCE1E7] hover:border-[#12161C] text-sm font-semibold text-[#12161C] rounded-sm transition-colors cursor-pointer"
+              >
+                Назад
+              </button>
+              <button
+                id="calcNextBtn"
+                type="button"
+                onclick="changeCalcStep(1)"
+                class="px-6 py-2.5 bg-[#12161C] hover:bg-[#D44D1B] text-white text-sm font-semibold rounded-sm transition-colors cursor-pointer"
+              >
+                Далее
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PORTFOLIO / PROJECTS ==================== -->
+    <section id="projects" class="py-16 lg:py-24 bg-white border-b border-[#DCE1E7]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+          <div>
+            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#D44D1B] mb-2">ПОРТФОЛИО</div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#12161C]">
+              Выполненные и текущие объекты
+            </h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Фильтр объектов">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 text-xs font-mono uppercase font-semibold border border-[#12161C] bg-[#12161C] text-white rounded-sm transition-colors cursor-pointer">
+              Все объекты
+            </button>
+            <button type="button" data-filter="newbuild" class="filter-btn px-4 py-2 text-xs font-mono uppercase font-semibold border border-[#DCE1E7] bg-white text-[#1A2029] hover:border-[#12161C] rounded-sm transition-colors cursor-pointer">
+              Новостройки
+            </button>
+            <button type="button" data-filter="commercial" class="filter-btn px-4 py-2 text-xs font-mono uppercase font-semibold border border-[#DCE1E7] bg-white text-[#1A2029] hover:border-[#12161C] rounded-sm transition-colors cursor-pointer">
+              Коммерция
+            </button>
+            <button type="button" data-filter="small" class="filter-btn px-4 py-2 text-xs font-mono uppercase font-semibold border border-[#DCE1E7] bg-white text-[#1A2029] hover:border-[#12161C] rounded-sm transition-colors cursor-pointer">
+              Малые объекты
+            </button>
+          </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Project 1: Новостройки -->
+          <article data-category="newbuild" class="project-card border border-[#DCE1E7] rounded-sm overflow-hidden flex flex-col bg-white">
+            <!-- Architectural Schematic Header -->
+            <div class="relative h-44 bg-[#12161C] schematic-grid p-5 flex flex-col justify-between border-b border-[#DCE1E7]">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-[#D44D1B] text-white rounded-sm">Новостройки</span>
+                <span class="font-mono text-[11px] text-[#929AA5]">ОБЪЕКТ № 01-МКД</span>
+              </div>
+              <!-- Minimal Technical Diagram -->
+              <svg class="w-full h-16 text-white/25" viewBox="0 0 320 64" fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="10" y="8" width="90" height="48" />
+                <line x1="10" y1="24" x2="100" y2="24" />
+                <line x1="10" y1="40" x2="100" y2="40" />
+                <rect x="120" y="8" width="90" height="48" />
+                <line x1="120" y1="24" x2="210" y2="24" />
+                <line x1="120" y1="40" x2="210" y2="40" />
+                <path d="M55 8V2M165 8V2M55 2H260V32H210" stroke="#D44D1B" stroke-width="1.2" />
+                <circle cx="260" cy="32" r="3" fill="#D44D1B" />
+              </svg>
+              <div class="font-mono text-[11px] text-[#B4BCC8]">АПС · СОУЭ · IP-ДОМОФОНИЯ · ВИДЕО МОП</div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-[#12161C] mb-2">Жилой комплекс, 2 корпуса (16 этажей)</h3>
+                <p class="text-sm text-[#5A6575] leading-relaxed mb-5">
+                  Прокладка слаботочных стояков, АПС, СОУЭ, IP-домофония, видеонаблюдение в подъездах и лифтах.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#DCE1E7] font-mono text-xs font-semibold text-[#12161C]">
+                18 400 м кабеля · В работе / сдача этапами
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Коммерция -->
+          <article data-category="commercial" class="project-card border border-[#DCE1E7] rounded-sm overflow-hidden flex flex-col bg-white">
+            <div class="relative h-44 bg-[#1B212B] schematic-grid p-5 flex flex-col justify-between border-b border-[#DCE1E7]">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-white/10 text-white border border-white/20 rounded-sm">Коммерция</span>
+                <span class="font-mono text-[11px] text-[#929AA5]">ОБЪЕКТ № 02-СКЛ</span>
+              </div>
+              <svg class="w-full h-16 text-white/25" viewBox="0 0 320 64" fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="10" y="12" width="220" height="40" />
+                <line x1="65" y1="12" x2="65" y2="52" stroke-dasharray="3 3" />
+                <line x1="120" y1="12" x2="120" y2="52" stroke-dasharray="3 3" />
+                <line x1="175" y1="12" x2="175" y2="52" stroke-dasharray="3 3" />
+                <rect x="255" y="20" width="50" height="24" />
+                <path d="M230 32H255" stroke="#D44D1B" stroke-width="1.2" />
+                <circle cx="10" cy="12" r="3" fill="#D44D1B" />
+                <circle cx="230" cy="12" r="3" fill="#D44D1B" />
+              </svg>
+              <div class="font-mono text-[11px] text-[#B4BCC8]">36 IP-КАМЕР · СКУД КПП · 2 СЕРВЕРНЫХ ШКАФА</div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-[#12161C] mb-2">Логистический склад, 3 200 м²</h3>
+                <p class="text-sm text-[#5A6575] leading-relaxed mb-5">
+                  36 уличных и внутренних IP-камер, контроль зоны погрузки, СКУД на КПП, сборка 2 серверных шкафов.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#DCE1E7] font-mono text-xs font-semibold text-[#12161C]">
+                Срок 14 дней · Сдано в эксплуатацию
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Коммерция -->
+          <article data-category="commercial" class="project-card border border-[#DCE1E7] rounded-sm overflow-hidden flex flex-col bg-white">
+            <div class="relative h-44 bg-[#1B212B] schematic-grid p-5 flex flex-col justify-between border-b border-[#DCE1E7]">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-white/10 text-white border border-white/20 rounded-sm">Коммерция</span>
+                <span class="font-mono text-[11px] text-[#929AA5]">ОБЪЕКТ № 03-БЦ</span>
+              </div>
+              <svg class="w-full h-16 text-white/25" viewBox="0 0 320 64" fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="20" y="10" width="48" height="44" />
+                <line x1="26" y1="20" x2="62" y2="20" />
+                <line x1="26" y1="28" x2="62" y2="28" />
+                <line x1="26" y1="36" x2="62" y2="36" />
+                <path d="M68 20H140V14H280M68 32H280M68 44H140V50H280" stroke="#D44D1B" stroke-width="1.1" />
+                <circle cx="280" cy="14" r="2.5" fill="currentColor" />
+                <circle cx="280" cy="32" r="2.5" fill="currentColor" />
+                <circle cx="280" cy="50" r="2.5" fill="currentColor" />
+              </svg>
+              <div class="font-mono text-[11px] text-[#B4BCC8]">СКС 120 ПОРТОВ · СЕРВЕРНАЯ · СКУД ПО КАРТАМ</div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-[#12161C] mb-2">Офисный центр, 1 400 м²</h3>
+                <p class="text-sm text-[#5A6575] leading-relaxed mb-5">
+                  СКС на 120 рабочих мест, серверная стойка с полной маркировкой, контроль доступа по картам.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#DCE1E7] font-mono text-xs font-semibold text-[#12161C]">
+                Срок 9 дней · Гарантия 36 мес.
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Малые объекты -->
+          <article data-category="small" class="project-card border border-[#DCE1E7] rounded-sm overflow-hidden flex flex-col bg-white">
+            <div class="relative h-44 bg-[#12161C] schematic-grid p-5 flex flex-col justify-between border-b border-[#DCE1E7]">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-white/10 text-white border border-white/20 rounded-sm">Малые объекты</span>
+                <span class="font-mono text-[11px] text-[#929AA5]">ОБЪЕКТ № 04-ТТ</span>
+              </div>
+              <svg class="w-full h-16 text-white/25" viewBox="0 0 320 64" fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="60" y="14" width="160" height="36" />
+                <circle cx="60" cy="14" r="3" fill="#D44D1B" />
+                <circle cx="220" cy="14" r="3" fill="#D44D1B" />
+                <circle cx="60" cy="50" r="3" fill="#D44D1B" />
+                <circle cx="220" cy="50" r="3" fill="#D44D1B" />
+                <path d="M140 32H275" stroke="#D44D1B" stroke-width="1.2" stroke-dasharray="4 3" />
+                <rect x="275" y="22" width="22" height="20" />
+              </svg>
+              <div class="font-mono text-[11px] text-[#B4BCC8]">8 IP-КАМЕР · NVR 30 ДНЕЙ · ПОЖАРНЫЕ ДАТЧИКИ</div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-[#12161C] mb-2">Торговый павильон и прилегающая территория</h3>
+                <p class="text-sm text-[#5A6575] leading-relaxed mb-5">
+                  8 IP-камер с ночной съёмкой, регистратор с архивом 30 дней, просмотр с телефона, пожарные датчики.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#DCE1E7] font-mono text-xs font-semibold text-[#12161C]">
+                Срок 2 дня · Под ключ
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. WORK PROCESS ==================== -->
+    <section class="py-16 lg:py-24 bg-[#F4F5F7] border-b border-[#DCE1E7]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 lg:mb-14">
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#D44D1B] mb-2">ЭТАПЫ РЕАЛИЗАЦИИ</div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#12161C]">
+            Порядок работы
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-[#DCE1E7] bg-white">
+          <div class="p-6 border-r border-b border-[#DCE1E7]">
+            <div class="font-mono text-sm font-bold text-[#D44D1B] mb-3">01</div>
+            <h3 class="text-sm font-bold text-[#12161C] mb-2">Заявка и осмотр объекта</h3>
+            <p class="text-xs text-[#5A6575] leading-relaxed">Выезд инженера, изучение чертежей или обследование помещения.</p>
+          </div>
+          <div class="p-6 border-r border-b border-[#DCE1E7]">
+            <div class="font-mono text-sm font-bold text-[#D44D1B] mb-3">02</div>
+            <h3 class="text-sm font-bold text-[#12161C] mb-2">Подготовка сметы и ТЗ</h3>
+            <p class="text-xs text-[#5A6575] leading-relaxed">Подбор оборудования, спецификация и фиксация стоимости работ.</p>
+          </div>
+          <div class="p-6 border-r border-b border-[#DCE1E7]">
+            <div class="font-mono text-sm font-bold text-[#D44D1B] mb-3">03</div>
+            <h3 class="text-sm font-bold text-[#12161C] mb-2">Договор и поставка</h3>
+            <p class="text-xs text-[#5A6575] leading-relaxed">Подписание договора, поставка сертифицированного оборудования на объект.</p>
+          </div>
+          <div class="p-6 border-r border-b border-[#DCE1E7]">
+            <div class="font-mono text-sm font-bold text-[#D44D1B] mb-3">04</div>
+            <h3 class="text-sm font-bold text-[#12161C] mb-2">Монтаж и пусконаладка</h3>
+            <p class="text-xs text-[#5A6575] leading-relaxed">Прокладка трасс, установка устройств, настройка и тестирование систем.</p>
+          </div>
+          <div class="p-6 border-r border-b border-[#DCE1E7]">
+            <div class="font-mono text-sm font-bold text-[#D44D1B] mb-3">05</div>
+            <h3 class="text-sm font-bold text-[#12161C] mb-2">Сдача, ИД и поддержка</h3>
+            <p class="text-xs text-[#5A6575] leading-relaxed">Передача исполнительной документации, обучение и гарантийное сопровождение.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. CONTACTS & FOOTER ==================== -->
+  <footer id="contacts" class="bg-[#12161C] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
+        <!-- Left: Direct Contacts -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#D44D1B] mb-2">КОНТАКТЫ</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-6">
+              Свяжитесь с инженерным отделом
+            </h2>
+
+            <div class="space-y-4 text-sm">
+              <div class="pb-4 border-b border-[#262E3B]">
+                <div class="font-mono text-[11px] text-[#929AA5] uppercase mb-1">Телефон</div>
+                <a href="tel:+79990000000" class="font-mono text-lg font-bold text-white hover:text-[#D44D1B] transition-colors">
+                  +7 (999) 000-00-00
+                </a>
+              </div>
+
+              <div class="pb-4 border-b border-[#262E3B] flex flex-wrap gap-6">
+                <div>
+                  <div class="font-mono text-[11px] text-[#929AA5] uppercase mb-1">Мессенджеры</div>
+                  <div class="flex items-center gap-4 font-semibold">
+                    <a href="#contacts" class="text-white hover:text-[#D44D1B] transition-colors">Telegram</a>
+                    <span class="text-[#262E3B]">|</span>
+                    <a href="#contacts" class="text-white hover:text-[#D44D1B] transition-colors">WhatsApp</a>
+                  </div>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] text-[#929AA5] uppercase mb-1">Электронная почта</div>
+                  <a href="mailto:info@inzhsistem-demo.ru" class="font-mono text-white hover:text-[#D44D1B] transition-colors">
+                    info@inzhsistem-demo.ru
+                  </a>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                <div>
+                  <div class="font-mono text-[11px] text-[#929AA5] uppercase mb-1">График работы</div>
+                  <div class="text-[#DCE1E7]">Пн–Сб: 08:00–20:00</div>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] text-[#929AA5] uppercase mb-1">География</div>
+                  <div class="text-[#DCE1E7]">Работаем по городу и области</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Inline Contact Form -->
+        <div class="lg:col-span-7">
+          <div class="bg-[#1B212B] border border-[#262E3B] p-6 sm:p-8 rounded-sm">
+            <h3 class="text-lg font-bold text-white mb-1">Оставить заявку на выезд инженера</h3>
+            <p class="text-xs text-[#929AA5] mb-6">Перезвоним или напишем в Telegram, согласуем удобное время осмотра объекта.</p>
+
+            <form id="footerForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="fName" class="block font-mono text-[11px] uppercase text-[#929AA5] mb-1.5">Имя *</label>
+                  <input
+                    id="fName"
+                    type="text"
+                    required
+                    placeholder="Ваше имя"
+                    class="w-full px-3.5 py-3 bg-[#12161C] border border-[#262E3B] rounded-sm text-sm text-white placeholder-[#5A6575] focus:outline-none focus:border-[#D44D1B]"
+                  />
+                </div>
+                <div>
+                  <label for="fPhone" class="block font-mono text-[11px] uppercase text-[#929AA5] mb-1.5">Телефон или Telegram *</label>
+                  <input
+                    id="fPhone"
+                    type="text"
+                    required
+                    placeholder="+7 (999) 000-00-00"
+                    class="w-full px-3.5 py-3 bg-[#12161C] border border-[#262E3B] rounded-sm text-sm text-white placeholder-[#5A6575] focus:outline-none focus:border-[#D44D1B]"
+                  />
+                </div>
+              </div>
+              <div>
+                <label for="fComment" class="block font-mono text-[11px] uppercase text-[#929AA5] mb-1.5">Кратко об объекте (необязательно)</label>
+                <textarea
+                  id="fComment"
+                  rows="3"
+                  placeholder="Например: новостройка 2 секции, нужна прокладка АПС и домофонии / склад 800 м², видеонаблюдение"
+                  class="w-full px-3.5 py-3 bg-[#12161C] border border-[#262E3B] rounded-sm text-sm text-white placeholder-[#5A6575] focus:outline-none focus:border-[#D44D1B]"
+                ></textarea>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <button
+                  type="submit"
+                  class="px-7 py-3.5 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm font-semibold rounded-sm transition-colors cursor-pointer"
+                >
+                  Отправить заявку
+                </button>
+                <span class="text-[11px] text-[#929AA5]">
+                  Нажимая кнопку, вы соглашаетесь с
+                  <button type="button" onclick="openPrivacyModal()" class="underline hover:text-white cursor-pointer">политикой обработки данных</button>.
+                </span>
+              </div>
+            </form>
+
+            <div id="footerFormSuccess" class="hidden py-4">
+              <div class="font-mono text-xs uppercase text-[#D44D1B] mb-2">ЗАЯВКА ОТПРАВЛЕНА</div>
+              <div class="text-base font-bold text-white mb-1">Спасибо! Инженер получил ваш запрос.</div>
+              <p class="text-xs text-[#929AA5]">Мы свяжемся с вами в ближайшее время по указанному контакту.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Legal Bar -->
+      <div class="mt-14 pt-6 border-t border-[#262E3B] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[#929AA5]">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <span>© 2026 ИНЖСИСТЕМ. Все права защищены.</span>
+          <button type="button" onclick="openPrivacyModal()" class="hover:text-white underline transition-colors cursor-pointer">
+            Политика конфиденциальности (152-ФЗ)
+          </button>
+        </div>
+        <div class="font-mono text-[11px] text-[#6E7785]">
+          Демо-презентация: название компании, контакты и реквизиты адаптируются под заказчика.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 9. CALLBACK MODAL ==================== -->
+  <div id="callbackModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#12161C]/75 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="callbackModalTitle">
+    <div class="relative w-full max-w-md bg-white border border-[#DCE1E7] rounded-sm shadow-2xl overflow-hidden">
+      <div class="bg-[#12161C] text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[#D44D1B]">ИНЖЕНЕРНЫЙ ОТДЕЛ</div>
+          <h3 id="callbackModalTitle" class="text-base font-bold">Вызвать инженера / обсудить объект</h3>
+        </div>
+        <button type="button" onclick="closeCallbackModal()" aria-label="Закрыть" class="p-1.5 text-[#929AA5] hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <form id="modalForm" class="space-y-4">
+          <input type="hidden" id="modalSource" value="" />
+          <div>
+            <label for="mName" class="block font-mono text-[11px] uppercase text-[#5A6575] mb-1.5">Ваше имя *</label>
+            <input id="mName" type="text" required placeholder="Сергей" class="w-full px-3.5 py-2.5 border border-[#DCE1E7] rounded-sm text-sm text-[#12161C] focus:outline-none focus:border-[#12161C]" />
+          </div>
+          <div>
+            <label for="mContact" class="block font-mono text-[11px] uppercase text-[#5A6575] mb-1.5">Телефон или Telegram *</label>
+            <input id="mContact" type="text" required placeholder="+7 (999) 000-00-00" class="w-full px-3.5 py-2.5 border border-[#DCE1E7] rounded-sm text-sm text-[#12161C] focus:outline-none focus:border-[#12161C]" />
+          </div>
+          <div>
+            <label for="mDesc" class="block font-mono text-[11px] uppercase text-[#5A6575] mb-1.5">Краткое описание объекта</label>
+            <textarea id="mDesc" rows="3" placeholder="Тип объекта, адрес или какие системы требуются" class="w-full px-3.5 py-2.5 border border-[#DCE1E7] rounded-sm text-sm text-[#12161C] focus:outline-none focus:border-[#12161C]"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm font-semibold rounded-sm transition-colors cursor-pointer">
+            Отправить запрос инженеру
+          </button>
+        </form>
+
+        <div id="modalSuccess" class="hidden py-4">
+          <div class="font-mono text-xs uppercase text-[#D44D1B] mb-2">ЗАПРОС ПРИНЯТ</div>
+          <h4 class="text-lg font-bold text-[#12161C] mb-1.5">Инженер свяжется с вами</h4>
+          <p class="text-sm text-[#5A6575] mb-5">Заявка направлена в рабочий Telegram-бот. В рабочее время отвечаем в течение 15–30 минут.</p>
+          <button type="button" onclick="closeCallbackModal()" class="px-5 py-2.5 bg-[#12161C] text-white text-xs font-mono uppercase rounded-sm cursor-pointer">
+            Закрыть
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRIVACY POLICY MODAL (152-ФЗ) ==================== -->
+  <div id="privacyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#12161C]/75 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="relative w-full max-w-2xl max-h-[85vh] bg-white border border-[#DCE1E7] rounded-sm shadow-2xl flex flex-col overflow-hidden">
+      <div class="bg-[#12161C] text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <h3 id="privacyModalTitle" class="text-base font-bold">Политика конфиденциальности (152-ФЗ)</h3>
+        <button type="button" onclick="closePrivacyModal()" aria-label="Закрыть" class="p-1.5 text-[#929AA5] hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto text-sm text-[#5A6575] space-y-3 leading-relaxed">
+        <p><strong class="text-[#12161C]">1. Общие положения.</strong> Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+        <p><strong class="text-[#12161C]">2. Состав данных.</strong> При заполнении форм обратной связи и калькулятора сметы пользователь добровольно передаёт имя, номер телефона или никнейм в мессенджере, а также сведения об объекте.</p>
+        <p><strong class="text-[#12161C]">3. Цель обработки.</strong> Данные используются исключительно для связи с пользователем, подготовки предварительной сметы, согласования выезда инженера и заключения договора на выполнение монтажных работ.</p>
+        <p><strong class="text-[#12161C]">4. Хранение и защита.</strong> Оператор не передаёт персональные данные третьим лицам, за исключением случаев, предусмотренных законодательством РФ. Пользователь может в любой момент отозвать согласие на обработку данных, направив запрос на электронную почту компании.</p>
+      </div>
+      <div class="px-6 py-3 bg-[#F4F5F7] border-t border-[#DCE1E7] flex justify-end shrink-0">
+        <button type="button" onclick="closePrivacyModal()" class="px-5 py-2 bg-[#12161C] text-white text-xs font-mono uppercase rounded-sm cursor-pointer">
+          Понятно
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ---------- Mobile Menu ----------
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (forceClose || !isHidden) {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      } else {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // ---------- Multi-Step Estimate Calculator ----------
+    let currentCalcStep = 1;
+    const totalCalcSteps = 4;
+
+    const areaSlider = document.getElementById('areaSlider');
+    const areaReadout = document.getElementById('areaReadout');
+
+    function formatArea(val) {
+      const num = parseInt(val, 10);
+      const formatted = num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return num >= 10000 ? '10 000+ м²' : `${formatted} м²`;
+    }
+
+    areaSlider.addEventListener('input', (e) => {
+      areaReadout.textContent = formatArea(e.target.value);
+    });
+
+    function updateCalculatorUI() {
+      for (let i = 1; i <= totalCalcSteps; i++) {
+        const el = document.getElementById(`calcStep${i}`);
+        if (i === currentCalcStep) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('calcStepNum').textContent = `0${currentCalcStep}`;
+      document.getElementById('calcProgressBar').style.width = `${(currentCalcStep / totalCalcSteps) * 100}%`;
+
+      const prevBtn = document.getElementById('calcPrevBtn');
+      const nextBtn = document.getElementById('calcNextBtn');
+
+      if (currentCalcStep === 1) {
+        prevBtn.classList.add('invisible');
+      } else {
+        prevBtn.classList.remove('invisible');
+      }
+
+      if (currentCalcStep === totalCalcSteps) {
+        nextBtn.classList.add('hidden');
+        populateSummary();
+      } else {
+        nextBtn.classList.remove('hidden');
+      }
+    }
+
+    function populateSummary() {
+      const objType = document.querySelector('input[name="objType"]:checked')?.value || 'Не указано';
+      const systems = Array.from(document.querySelectorAll('input[name="systems"]:checked')).map((el) => el.value);
+      const stage = document.querySelector('input[name="objStage"]:checked')?.value || '';
+      const areaVal = parseInt(areaSlider.value, 10);
+
+      document.getElementById('sumType').textContent = objType;
+      document.getElementById('sumAreaStage').textContent = `${formatArea(areaVal)} · ${stage}`;
+      document.getElementById('sumSystems').textContent = systems.join(', ');
+
+      // Realistic timeline estimation based on object scale & systems count
+      let timeline = '1–2 рабочих дня';
+      if (objType.includes('Новостройка') || areaVal >= 4000) {
+        timeline = 'По графику СМР (этапами, от 2 недель)';
+      } else if (areaVal >= 1500 || systems.length >= 3) {
+        timeline = '7–14 рабочих дней';
+      } else if (areaVal >= 400 || systems.length === 2) {
+        timeline = '3–6 рабочих дней';
+      }
+      document.getElementById('sumTimeline').textContent = timeline;
+    }
+
+    function changeCalcStep(delta) {
+      if (delta > 0 && currentCalcStep === 2) {
+        const checked = document.querySelectorAll('input[name="systems"]:checked');
+        const err = document.getElementById('step2Error');
+        if (checked.length === 0) {
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+      }
+
+      const next = currentCalcStep + delta;
+      if (next >= 1 && next <= totalCalcSteps) {
+        currentCalcStep = next;
+        updateCalculatorUI();
+      }
+    }
+
+    document.getElementById('calcForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('calcStep4').classList.add('hidden');
+      document.getElementById('calcNavFooter').classList.add('hidden');
+      document.getElementById('calcSuccess').classList.remove('hidden');
+      document.getElementById('calcProgressBar').style.width = '100%';
+    });
+
+    function resetCalculator() {
+      currentCalcStep = 1;
+      document.getElementById('calcForm').reset();
+      document.getElementById('calcSuccess').classList.add('hidden');
+      document.getElementById('calcNavFooter').classList.remove('hidden');
+      updateCalculatorUI();
+    }
+
+    // ---------- Portfolio Filter ----------
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-[#12161C]', 'text-white', 'border-[#12161C]');
+          b.classList.add('bg-white', 'text-[#1A2029]', 'border-[#DCE1E7]');
+        });
+        btn.classList.remove('bg-white', 'text-[#1A2029]', 'border-[#DCE1E7]');
+        btn.classList.add('bg-[#12161C]', 'text-white', 'border-[#12161C]');
+
+        projectCards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // ---------- Footer Form ----------
+    document.getElementById('footerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('footerForm').classList.add('hidden');
+      document.getElementById('footerFormSuccess').classList.remove('hidden');
+    });
+
+    // ---------- Modals (Callback & Privacy) ----------
+    const callbackModal = document.getElementById('callbackModal');
+    const privacyModal = document.getElementById('privacyModal');
+
+    function openCallbackModal(source = '') {
+      toggleMobileMenu(true);
+      document.getElementById('modalSource').value = source;
+      document.getElementById('modalForm').classList.remove('hidden');
+      document.getElementById('modalSuccess').classList.add('hidden');
+      callbackModal.classList.remove('hidden');
+      callbackModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCallbackModal() {
+      callbackModal.classList.add('hidden');
+      callbackModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openPrivacyModal() {
+      privacyModal.classList.remove('hidden');
+      privacyModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePrivacyModal() {
+      privacyModal.classList.add('hidden');
+      privacyModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('modalForm').classList.add('hidden');
+      document.getElementById('modalSuccess').classList.remove('hidden');
+    });
+
+    // Close modals on backdrop click
+    callbackModal.addEventListener('click', (e) => {
+      if (e.target === callbackModal) closeCallbackModal();
+    });
+    privacyModal.addEventListener('click', (e) => {
+      if (e.target === privacyModal) closePrivacyModal();
+    });
+
+    // Close modals on ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCallbackModal();
+        closePrivacyModal();
+      }
+    });
+  </script>
+</body>
+</html>
