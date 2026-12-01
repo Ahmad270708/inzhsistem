@@ -296,28 +296,39 @@
     .mobile-menu.open { display: flex; }
     .mobile-menu a { font-size: 15px; font-weight: 500; color: var(--text-secondary); padding: 6px 0; }
 
-    /* Hero Split Layout */
+    /* Hero Split Layout with Photo */
     .hero {
-      padding: 80px 0 88px;
+      padding: 88px 0 96px;
       border-bottom: 1px solid var(--border-subtle);
+      background-image:
+        linear-gradient(95deg, rgba(11, 17, 32, 0.92) 0%, rgba(11, 17, 32, 0.76) 55%, rgba(11, 17, 32, 0.45) 100%),
+        url('./img/hero-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #F8FAFC;
     }
     .hero-split {
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
-      gap: 48px;
+      gap: 44px;
       align-items: center;
+    }
+    .hero .section-badge {
+      background: rgba(37, 99, 235, 0.22);
+      border-color: rgba(96, 165, 250, 0.4);
+      color: #93C5FD;
     }
     .hero h1 {
       font-size: clamp(32px, 4.4vw, 52px);
       font-weight: 800;
       line-height: 1.1;
       margin-bottom: 20px;
+      color: #F8FAFC;
     }
-    .hero h1 span { color: var(--accent); }
-    [data-theme="dark"] .hero h1 span { color: #60A5FA; }
+    .hero h1 span { color: #60A5FA; }
     .hero-desc {
       font-size: 17px;
-      color: var(--text-secondary);
+      color: #CBD5E1;
       margin-bottom: 30px;
       max-width: 560px;
     }
@@ -327,45 +338,58 @@
       gap: 12px;
       margin-bottom: 36px;
     }
+    .hero .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #F8FAFC;
+      backdrop-filter: blur(8px);
+    }
+    .hero .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #60A5FA;
+      color: #FFFFFF;
+    }
     .hero-metrics {
       display: flex;
       flex-wrap: wrap;
       gap: 28px;
       padding-top: 24px;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
     .metric-item strong {
       display: block;
       font-family: 'JetBrains Mono', monospace;
       font-size: 24px;
       font-weight: 700;
-      color: var(--text-primary);
+      color: #FFFFFF;
     }
     .metric-item span {
       font-size: 13px;
-      color: var(--text-secondary);
+      color: #CBD5E1;
     }
 
-    /* Hero Monitoring Preview Card */
+    /* Hero Glassmorphism Monitoring Preview Card */
     .monitor-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow-lg);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
     .monitor-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
     .monitor-title {
       font-size: 14px;
       font-weight: 700;
-      color: var(--text-primary);
+      color: #F8FAFC;
     }
     .status-pill {
       display: inline-flex;
@@ -373,8 +397,8 @@
       gap: 7px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: var(--status-ok-soft);
-      color: var(--status-ok);
+      background: rgba(16, 185, 129, 0.18);
+      color: #34D399;
       font-size: 12px;
       font-weight: 600;
     }
@@ -382,7 +406,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--status-ok);
+      background: #10B981;
       animation: pulseDot 2s infinite;
     }
     @keyframes pulseDot {
@@ -392,76 +416,117 @@
     .monitor-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
     .sys-tile {
-      padding: 16px;
+      padding: 14px;
       border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      transition: border-color 0.2s ease;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .sys-tile:hover { border-color: var(--accent-border); }
+    .sys-tile:hover {
+      border-color: rgba(96, 165, 250, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+    }
     .sys-tile-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .sys-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--accent);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93C5FD;
       display: grid;
       place-items: center;
     }
-    [data-theme="dark"] .sys-icon { color: #60A5FA; }
     .sys-live {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       font-weight: 700;
-      color: var(--status-ok);
+      color: #34D399;
     }
     .sys-name {
       font-weight: 700;
-      font-size: 14px;
-      color: var(--text-primary);
-      margin-bottom: 3px;
+      font-size: 13px;
+      color: #F8FAFC;
+      margin-bottom: 2px;
     }
     .sys-sub {
       font-size: 12px;
-      color: var(--text-secondary);
+      color: #CBD5E1;
     }
 
-    /* Bento Services */
+    /* Bento Services with Photos */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 20px;
+      gap: 22px;
       margin-top: 48px;
     }
     .bento-card {
-      padding: 30px;
+      padding: 0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .bento-span-7 { grid-column: span 7; }
-    .bento-span-5 { grid-column: span 5; }
-    .bento-span-4 { grid-column: span 4; }
+    .bento-card-body {
+      padding: 26px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+    .bento-span-6 { grid-column: span 6; }
+    .bento-span-12 { grid-column: span 12; }
+    .service-photo {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .service-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bento-card:hover .service-photo img {
+      transform: scale(1.06);
+    }
+    .service-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F8FAFC;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
     .bento-icon {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--accent);
       display: grid;
       place-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
     }
     [data-theme="dark"] .bento-icon { color: #60A5FA; }
     .bento-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
@@ -796,7 +861,7 @@
       .nav, .header-actions .header-phone { display: none; }
       .burger { display: flex; }
       .hero-split { grid-template-columns: 1fr; gap: 36px; }
-      .bento-span-7, .bento-span-5, .bento-span-4 { grid-column: span 12; }
+      .bento-span-6, .bento-span-12 { grid-column: span 12; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .quiz-options { grid-template-columns: repeat(2, 1fr); }
       .process-grid { grid-template-columns: repeat(2, 1fr); }
@@ -896,7 +961,7 @@
         <div class="monitor-head">
           <div>
             <div class="monitor-title">Мониторинг инженерного контура</div>
-            <div style="font-size:12px;color:var(--text-muted);">Комплексное оснащение объекта</div>
+            <div style="font-size:12px;color:#94A3B8;">Комплексное оснащение объекта</div>
           </div>
           <span class="status-pill">
             <span class="status-dot"></span>
@@ -963,74 +1028,94 @@
       </div>
 
       <div class="bento-grid">
-        <div class="eng-card bento-card bento-span-7 reveal">
-          <div>
-            <div class="bento-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            </div>
-            <h3>IP-видеонаблюдение и видеоаналитика</h3>
-            <p>Построение систем контроля периметра, складов и торговых залов. Камеры 4K, ночная ИК-подсветка, распознавание номеров и удалённый доступ со смартфона.</p>
+        <div class="eng-card bento-card bento-span-6 reveal">
+          <div class="service-photo">
+            <img src="./img/service-cctv.jpg" alt="IP-видеонаблюдение и видеоаналитика" loading="lazy" />
+            <span class="service-badge">Видеонаблюдение</span>
           </div>
-          <div class="bento-tags">
-            <span class="tag">Hikvision / Dahua / Trassir</span>
-            <span class="tag">Архив до 90 дней</span>
-            <span class="tag">PoE-коммутация</span>
+          <div class="bento-card-body">
+            <div>
+              <h3>IP-видеонаблюдение и видеоаналитика</h3>
+              <p>Построение систем контроля периметра, складов и торговых залов. Камеры 4K, ночная ИК-подсветка, распознавание номеров и удалённый доступ со смартфона.</p>
+            </div>
+            <div class="bento-tags">
+              <span class="tag">Hikvision / Dahua / Trassir</span>
+              <span class="tag">Архив до 90 дней</span>
+              <span class="tag">PoE-коммутация</span>
+            </div>
           </div>
         </div>
 
-        <div class="eng-card bento-card bento-span-5 reveal">
-          <div>
-            <div class="bento-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-            </div>
-            <h3>Пожарная сигнализация (АПС и СОУЭ)</h3>
-            <p>Проектирование и монтаж адресных систем пожарной сигнализации и оповещения по ГОСТ и СП 484.1311500.</p>
+        <div class="eng-card bento-card bento-span-6 reveal">
+          <div class="service-photo">
+            <img src="./img/service-aps.jpg" alt="Пожарная сигнализация АПС и СОУЭ" loading="lazy" />
+            <span class="service-badge">Пожарная безопасность</span>
           </div>
-          <div class="bento-tags">
-            <span class="tag">Болид / Рубеж</span>
-            <span class="tag">Лицензия МЧС</span>
+          <div class="bento-card-body">
+            <div>
+              <h3>Пожарная сигнализация (АПС и СОУЭ)</h3>
+              <p>Проектирование и монтаж адресных систем пожарной сигнализации и оповещения по ГОСТ и СП 484.1311500 с полным пакетом документов.</p>
+            </div>
+            <div class="bento-tags">
+              <span class="tag">Болид / Рубеж</span>
+              <span class="tag">Лицензия МЧС</span>
+              <span class="tag">СП 484.1311500</span>
+            </div>
           </div>
         </div>
 
-        <div class="eng-card bento-card bento-span-4 reveal">
-          <div>
-            <div class="bento-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <h3>СКУД, турникеты и домофония</h3>
-            <p>Контроль доступа по картам, биометрии, Face ID. Интеграция с учётом рабочего времени и 1С.</p>
+        <div class="eng-card bento-card bento-span-6 reveal">
+          <div class="service-photo">
+            <img src="./img/service-skud.jpg" alt="СКУД, турникеты и домофония" loading="lazy" />
+            <span class="service-badge">Контроль доступа</span>
           </div>
-          <div class="bento-tags">
-            <span class="tag">Sigur / Perco</span>
-            <span class="tag">Шлагбаумы</span>
+          <div class="bento-card-body">
+            <div>
+              <h3>СКУД, турникеты и домофония</h3>
+              <p>Контроль доступа по картам, биометрии, Face ID. Интеграция с учётом рабочего времени и 1С, установка шлагбаумов и скоростных проходов.</p>
+            </div>
+            <div class="bento-tags">
+              <span class="tag">Sigur / Perco</span>
+              <span class="tag">Face ID / Карты</span>
+              <span class="tag">Шлагбаумы</span>
+            </div>
           </div>
         </div>
 
-        <div class="eng-card bento-card bento-span-4 reveal">
-          <div>
-            <div class="bento-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-            </div>
-            <h3>СКС, ЛВС и серверные шкафы</h3>
-            <p>Структурированные кабельные сети Cat 5e/6, оптоволокно, сборка и маркировка телеком-стоек, бесшовный Wi-Fi.</p>
+        <div class="eng-card bento-card bento-span-6 reveal">
+          <div class="service-photo">
+            <img src="./img/service-sks.jpg" alt="СКС, ЛВС и серверные шкафы" loading="lazy" />
+            <span class="service-badge">Сети и оптика</span>
           </div>
-          <div class="bento-tags">
-            <span class="tag">Оптоволокно</span>
-            <span class="tag">Тестирование Fluke</span>
+          <div class="bento-card-body">
+            <div>
+              <h3>СКС, ЛВС и серверные шкафы</h3>
+              <p>Структурированные кабельные сети Cat 5e/6, сварка оптоволокна, сборка и маркировка телеком-стоек, бесшовный корпоративный Wi-Fi.</p>
+            </div>
+            <div class="bento-tags">
+              <span class="tag">Оптоволокно</span>
+              <span class="tag">Тестирование Fluke</span>
+              <span class="tag">Серверные стойки</span>
+            </div>
           </div>
         </div>
 
-        <div class="eng-card bento-card bento-span-4 reveal">
-          <div>
-            <div class="bento-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <div class="eng-card bento-card bento-span-12 reveal">
+          <div class="bento-card-body" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:24px;">
+            <div style="display:flex;align-items:flex-start;gap:18px;flex:1;min-width:260px;">
+              <div class="bento-icon" style="margin-bottom:0;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div>
+                <h3 style="margin-bottom:6px;">Регламентное техническое обслуживание</h3>
+                <p style="margin-bottom:0;">Аудит действующих систем безопасности, оперативный выезд инженера и ведение журналов ТО по договору.</p>
+              </div>
             </div>
-            <h3>Техническое обслуживание</h3>
-            <p>Регламентный сервис, аудит действующих систем, оперативный выезд инженера и ведение журналов ТО.</p>
-          </div>
-          <div class="bento-tags">
-            <span class="tag">SLA от 4 часов</span>
-            <span class="tag">Аудит</span>
+            <div class="bento-tags">
+              <span class="tag">SLA от 4 часов</span>
+              <span class="tag">Плановый аудит</span>
+              <span class="tag">Журналы МЧС</span>
+            </div>
           </div>
         </div>
       </div>
