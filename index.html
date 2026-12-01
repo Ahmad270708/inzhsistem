@@ -12,15 +12,16 @@
     (function() {
       try {
         var saved = localStorage.getItem("inzh_theme");
-        if (saved === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
-        }
-      } catch (e) {}
+        document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
     })();
   </script>
   <style>
     /* Default: Deep Technological Dark-Blue Theme */
     :root {
+      color-scheme: dark;
       --bg-base: #070B14;
       --bg-surface: #0D1424;
       --bg-card: rgba(13, 20, 36, 0.78);
@@ -66,6 +67,7 @@
 
     /* Light Mode */
     [data-theme="light"] {
+      color-scheme: light;
       --bg-base: #F8FAFC;
       --bg-surface: #FFFFFF;
       --bg-card: rgba(255, 255, 255, 0.88);
@@ -1639,15 +1641,18 @@
 
     // Theme Switcher (Dark Default / Light Mode)
     const themeToggle = document.getElementById("theme-toggle");
+    function syncThemeButtonState() {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      themeToggle.setAttribute("aria-pressed", String(!isLight));
+      themeToggle.setAttribute("title", isLight ? "Включить тёмную тему" : "Включить светлую тему");
+    }
+    syncThemeButtonState();
     themeToggle.onclick = () => {
       const isLight = document.documentElement.getAttribute("data-theme") === "light";
-      if (isLight) {
-        document.documentElement.removeAttribute("data-theme");
-        localStorage.setItem("inzh_theme", "dark");
-      } else {
-        document.documentElement.setAttribute("data-theme", "light");
-        localStorage.setItem("inzh_theme", "light");
-      }
+      const nextTheme = isLight ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", nextTheme);
+      try { localStorage.setItem("inzh_theme", nextTheme); } catch {}
+      syncThemeButtonState();
     };
 
     // Mobile Menu
