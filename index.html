@@ -648,9 +648,41 @@
       border-color: var(--accent-border);
       box-shadow: var(--shadow-md);
     }
-    .gallery-img-wrap { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-surface); }
-    .gallery-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
-    .gallery-item:hover .gallery-img-wrap img { transform: scale(1.06); }
+    .gallery-img-wrap { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-surface); position: relative; }
+    .gallery-img-wrap img,
+    .gallery-img-wrap video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; display: block; }
+    .gallery-item:hover .gallery-img-wrap img,
+    .gallery-item:hover .gallery-img-wrap video { transform: scale(1.06); }
+    .video-play-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(7, 11, 20, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-inner img,
+    .lightbox-inner video { max-width: 100%; max-height: 78vh; border-radius: var(--radius-md); object-fit: contain; }
+    .price-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
     .gallery-meta { padding: 16px 18px; }
     .gallery-cat {
       display: inline-block;
@@ -1055,15 +1087,15 @@
 
         <div class="hero-metrics">
           <div class="metric-item">
-            <strong data-count="8" data-suffix=" лет">8 лет</strong>
+            <strong id="stat-years" data-count="8" data-suffix=" лет">8 лет</strong>
             <span>инженерного опыта</span>
           </div>
           <div class="metric-item">
-            <strong data-count="140" data-suffix="+">140+</strong>
+            <strong id="stat-objects" data-count="140" data-suffix="+">140+</strong>
             <span>сданных объектов</span>
           </div>
           <div class="metric-item">
-            <strong data-count="36" data-suffix=" мес">36 мес</strong>
+            <strong id="stat-warranty" data-count="36" data-suffix=" мес">36 мес</strong>
             <span>гарантии на монтаж</span>
           </div>
         </div>
@@ -1157,6 +1189,7 @@
               </ul>
             </div>
             <div class="bento-tags">
+              <span class="price-pill" id="price-cctv">от 15 000 ₽</span>
               <span class="tag">Hikvision / Dahua / Trassir</span>
               <span class="tag">Периметр и склады</span>
             </div>
@@ -1178,6 +1211,7 @@
               </ul>
             </div>
             <div class="bento-tags">
+              <span class="price-pill" id="price-aps">от 25 000 ₽</span>
               <span class="tag">Болид / Рубеж</span>
               <span class="tag">Лицензия МЧС</span>
             </div>
@@ -1199,6 +1233,7 @@
               </ul>
             </div>
             <div class="bento-tags">
+              <span class="price-pill" id="price-skud">от 14 000 ₽</span>
               <span class="tag">Sigur / Perco</span>
               <span class="tag">Офисы и проходные</span>
             </div>
@@ -1220,6 +1255,7 @@
               </ul>
             </div>
             <div class="bento-tags">
+              <span class="price-pill" id="price-sks">от 12 000 ₽</span>
               <span class="tag">Оптоволокно</span>
               <span class="tag">Сертификация Fluke</span>
             </div>
@@ -1275,6 +1311,7 @@
     <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">✕</button>
     <div class="lightbox-inner">
       <img id="lightbox-img" src="" alt="" />
+      <video id="lightbox-video" controls autoplay playsinline style="display:none;"></video>
       <div class="lightbox-info">
         <div class="gallery-cat" id="lightbox-cat"></div>
         <div class="gallery-cap" id="lightbox-cap" style="font-size:16px;"></div>
@@ -1471,7 +1508,7 @@
         <div class="contacts-meta">
           <div class="meta-row">
             <span>График работы</span>
-            <strong>Пн–Сб: 09:00 – 20:00</strong>
+            <strong id="work-hours-val">Пн–Сб: 09:00 – 20:00</strong>
           </div>
           <div class="meta-row">
             <span>Аварийная поддержка</span>
@@ -1551,7 +1588,7 @@
     burgerBtn.onclick = () => mobileMenu.classList.toggle("open");
     mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.remove("open")));
 
-    // Dynamic Config
+    // Dynamic Config & Live CMS Settings
     window.SITE_CONFIG = {};
     fetch(`${API_URL}/api/config`)
       .then(r => r.json())
@@ -1575,6 +1612,54 @@
       el.href = "https://t.me/inzhsistem_admin_bot?start=tg_" + tgCode;
     });
 
+    fetch(`${API_URL}/api/settings`)
+      .then(r => r.json())
+      .then(s => {
+        if (!s || typeof s !== "object") return;
+        if (s.phone) {
+          document.querySelectorAll('a[href^="tel:"]').forEach(el => {
+            el.href = `tel:${s.phone.replace(/[^+\d]/g, '')}`;
+            el.textContent = s.phone;
+          });
+        }
+        if (s.telegram_url) {
+          document.querySelectorAll(".tg-direct-link").forEach(el => {
+            el.href = s.telegram_url;
+          });
+        }
+        if (s.work_hours) {
+          const wh = document.getElementById("work-hours-val");
+          if (wh) wh.textContent = s.work_hours;
+        }
+        const statMap = {
+          stat_years: "stat-years",
+          stat_objects: "stat-objects",
+          stat_warranty: "stat-warranty"
+        };
+        Object.keys(statMap).forEach(k => {
+          if (s[k]) {
+            const el = document.getElementById(statMap[k]);
+            if (el) {
+              el.dataset.overridden = "1";
+              el.textContent = s[k];
+            }
+          }
+        });
+        const priceMap = {
+          price_cctv: "price-cctv",
+          price_aps: "price-aps",
+          price_skud: "price-skud",
+          price_sks: "price-sks"
+        };
+        Object.keys(priceMap).forEach(k => {
+          if (s[k]) {
+            const el = document.getElementById(priceMap[k]);
+            if (el) el.textContent = s[k];
+          }
+        });
+      })
+      .catch(() => {});
+
     // Scroll Reveal & Counters
     const revealObs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1592,20 +1677,32 @@
       let cur = 0;
       const step = Math.max(1, Math.ceil(target / 30));
       const timer = setInterval(() => {
+        if (el.dataset.overridden === "1") {
+          clearInterval(timer);
+          return;
+        }
         cur = Math.min(target, cur + step);
         el.textContent = cur + suffix;
         if (cur >= target) clearInterval(timer);
       }, 28);
     });
 
-    // Gallery + Lightbox
+    // Gallery + Lightbox (Photo & Video)
     const galleryContainer = document.getElementById("gallery-container");
     const galleryFilters = document.getElementById("gallery-filters");
     const lightbox = document.getElementById("lightbox");
     const lbImg = document.getElementById("lightbox-img");
+    const lbVideo = document.getElementById("lightbox-video");
     const lbCat = document.getElementById("lightbox-cat");
     const lbCap = document.getElementById("lightbox-cap");
     let allGalleryItems = [];
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lbVideo.pause();
+      lbVideo.removeAttribute("src");
+      lbVideo.load();
+    }
 
     function matchesGalleryCategory(item, filterKey) {
       if (filterKey === "all") return true;
@@ -1627,7 +1724,7 @@
         galleryContainer.innerHTML = `
           <div class="gallery-empty">
             <div style="font-size:18px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">В этом разделе скоро появятся новые объекты</div>
-            <p style="font-size:14px;">Инженеры уже добавляют свежие фотоотчёты. Вы можете запросить примеры работ по вашей задаче в чате.</p>
+            <p style="font-size:14px;">Инженеры уже добавляют свежие фото- и видеоотчёты. Вы можете запросить примеры работ по вашей задаче в чате.</p>
           </div>`;
         return;
       }
@@ -1635,12 +1732,19 @@
       galleryContainer.style.display = "grid";
       galleryContainer.innerHTML = items.map(item => {
         const src = `${API_URL}/api/photo/${encodeURIComponent(item.file_id)}`;
+        const isVideo = item.media_type === "video";
         const cat = (item.category || "Объекты").replace(/</g, "&lt;");
         const cap = (item.caption || "Выполненный монтаж объекта").replace(/</g, "&lt;");
+        const mediaHtml = isVideo
+          ? `<video src="${src}" preload="metadata" muted playsinline></video>
+             <span class="video-play-badge" aria-label="Видео">
+               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+             </span>`
+          : `<img src="${src}" alt="${cap}" loading="lazy" />`;
         return `
-          <div class="gallery-item" data-src="${src}" data-cat="${cat}" data-cap="${cap}">
+          <div class="gallery-item" data-src="${src}" data-type="${isVideo ? "video" : "photo"}" data-cat="${cat}" data-cap="${cap}">
             <div class="gallery-img-wrap">
-              <img src="${src}" alt="${cap}" loading="lazy" />
+              ${mediaHtml}
             </div>
             <div class="gallery-meta">
               <div class="gallery-cat">${cat}</div>
@@ -1651,9 +1755,19 @@
 
       galleryContainer.querySelectorAll(".gallery-item").forEach(card => {
         card.onclick = () => {
-          lbImg.src = card.dataset.src;
           lbCat.textContent = card.dataset.cat;
           lbCap.textContent = card.dataset.cap;
+          if (card.dataset.type === "video") {
+            lbImg.style.display = "none";
+            lbVideo.style.display = "block";
+            lbVideo.src = card.dataset.src;
+            lbVideo.play().catch(() => {});
+          } else {
+            lbVideo.pause();
+            lbVideo.style.display = "none";
+            lbImg.style.display = "block";
+            lbImg.src = card.dataset.src;
+          }
           lightbox.classList.add("open");
         };
       });
@@ -1667,9 +1781,9 @@
       };
     });
 
-    document.getElementById("lightbox-close").onclick = () => lightbox.classList.remove("open");
-    lightbox.onclick = (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); };
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.classList.remove("open"); });
+    document.getElementById("lightbox-close").onclick = closeLightbox;
+    lightbox.onclick = (e) => { if (e.target === lightbox) closeLightbox(); };
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
 
     fetch(`${API_URL}/api/gallery`)
       .then(r => r.json())
