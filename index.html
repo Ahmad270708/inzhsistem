@@ -2,7 +2,15 @@
 <html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" id="viewport-meta" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#070B14" />
+  <meta name="apple-mobile-web-app-title" content="ИНЖСИСТЕМ" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./img/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./img/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <title>ИНЖСИСТЕМ — Слаботочные системы, АПС, СКУД и видеонаблюдение под ключ</title>
   <meta name="description" content="Проектирование, монтаж и обслуживание систем безопасности: IP-видеонаблюдение, пожарная сигнализация АПС, СКУД и СКС для бизнеса и промышленных объектов." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,6 +21,15 @@
       try {
         var saved = localStorage.getItem("inzh_theme");
         document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+        var viewMode = localStorage.getItem("inzh_view_mode") === "desktop" ? "desktop" : "mobile";
+        document.documentElement.setAttribute("data-view", viewMode);
+        if (viewMode === "desktop") {
+          var vp = document.getElementById("viewport-meta");
+          if (vp) vp.setAttribute("content", "width=1280");
+        }
+        if (window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)) {
+          document.documentElement.classList.add("is-standalone");
+        }
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "dark");
       }
@@ -1043,6 +1060,27 @@
       .quiz-wrap, .contacts-card { padding: 24px; }
       .header-actions .btn { display: none; }
     }
+    html[data-view="desktop"] body { min-width: 1200px; }
+    @media (display-mode: standalone) {
+      body {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+      .header { padding-top: max(12px, env(safe-area-inset-top)); }
+      #chat-btn { bottom: calc(20px + env(safe-area-inset-bottom)); }
+      #chat-box { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    }
+    html.is-standalone body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    html.is-standalone .header { padding-top: max(12px, env(safe-area-inset-top)); }
+    html.is-standalone #chat-btn { bottom: calc(20px + env(safe-area-inset-bottom)); }
+    html.is-standalone #chat-box { bottom: calc(76px + env(safe-area-inset-bottom)); }
   </style>
 </head>
 <body>
@@ -1592,6 +1630,9 @@
         ИНЖСИСТЕМ
       </div>
       <span>© 2026 ИНЖСИСТЕМ. Слаботочные системы • Видеонаблюдение • АПС • СКУД</span>
+      <button type="button" id="view-mode-toggle" class="btn btn-outline btn-sm" style="padding:7px 14px;font-size:12px;">
+        Версия для ПК
+      </button>
     </div>
   </footer>
 
@@ -1654,6 +1695,31 @@
       try { localStorage.setItem("inzh_theme", nextTheme); } catch {}
       syncThemeButtonState();
     };
+
+    // Desktop / Mobile View Mode Toggle
+    const viewModeToggle = document.getElementById("view-mode-toggle");
+    const viewportMeta = document.getElementById("viewport-meta");
+    function applyViewMode(mode) {
+      const isDesktop = mode === "desktop";
+      document.documentElement.setAttribute("data-view", isDesktop ? "desktop" : "mobile");
+      if (viewportMeta) {
+        viewportMeta.setAttribute("content", isDesktop ? "width=1280" : "width=device-width, initial-scale=1.0, viewport-fit=cover");
+      }
+      if (viewModeToggle) {
+        viewModeToggle.textContent = isDesktop ? "Мобильная версия" : "Версия для ПК";
+      }
+    }
+    try {
+      applyViewMode(localStorage.getItem("inzh_view_mode") === "desktop" ? "desktop" : "mobile");
+    } catch {}
+    if (viewModeToggle) {
+      viewModeToggle.onclick = () => {
+        const current = document.documentElement.getAttribute("data-view");
+        const next = current === "desktop" ? "mobile" : "desktop";
+        try { localStorage.setItem("inzh_view_mode", next); } catch {}
+        applyViewMode(next);
+      };
+    }
 
     // Mobile Menu
     const burgerBtn = document.getElementById("burger-btn");
