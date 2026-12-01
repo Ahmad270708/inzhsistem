@@ -1566,6 +1566,15 @@
             <span>Выезд на осмотр</span>
             <strong>В течение 24 часов</strong>
           </div>
+          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border-subtle);">
+            <a href="./app/inzhsistem.apk" download="inzhsistem.apk" class="btn btn-primary btn-sm" style="display:inline-flex;align-items:center;gap:8px;width:100%;justify-content:center;">
+              <span>📱</span>
+              <span>Установить приложение для Android</span>
+            </a>
+            <div style="margin-top:8px;font-size:12px;line-height:1.4;color:var(--text-secondary);">
+              При установке из браузера может потребоваться разрешить установку приложений из этого источника в настройках Android.
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1601,7 +1610,9 @@
     <div id="chat-msgs">
       <div class="c-msg c-admin">Здравствуйте! Подскажите тип объекта и какие системы нужны — ответим в течение 5 минут.</div>
     </div>
+    <div id="emoji-picker" style="display:none;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--bg-subtle);border-top:1px solid var(--border-subtle);"></div>
     <form id="chat-form">
+      <button id="emoji-btn" type="button" title="Выбрать смайлик" style="background:transparent;border:none;padding:0 10px;font-size:18px;cursor:pointer;line-height:1;">😊</button>
       <input id="chat-input" type="text" placeholder="Ваш вопрос..." autocomplete="off" required />
       <button id="chat-send" type="submit">→</button>
     </form>
@@ -1932,12 +1943,80 @@
     const chatBox = document.getElementById("chat-box");
     const chatMsgs = document.getElementById("chat-msgs");
     const chatInput = document.getElementById("chat-input");
+    const emojiBtn = document.getElementById("emoji-btn");
+    const emojiPicker = document.getElementById("emoji-picker");
     let pollTimer = null;
+
+    const CHAT_EMOJIS = ["👍", "👋", "🙏", "🔥", "✅", "📞", "💬", "📹", "🚨", "🔐", "🏢", "🏠", "📐", "💰", "⏱", "📄", "🛠", "🤝", "😊", "👌"];
+    emojiPicker.innerHTML = CHAT_EMOJIS.map(em =>
+      `<button type="button" class="emoji-item" style="background:none;border:none;font-size:19px;cursor:pointer;padding:2px 4px;border-radius:4px;">${em}</button>`
+    ).join("");
+    emojiBtn.onclick = (e) => {
+      e.stopPropagation();
+      emojiPicker.style.display = emojiPicker.style.display === "flex" ? "none" : "flex";
+    };
+    emojiPicker.onclick = (e) => {
+      const btn = e.target.closest(".emoji-item");
+      if (!btn) return;
+      const em = btn.textContent;
+      const start = chatInput.selectionStart ?? chatInput.value.length;
+      const end = chatInput.selectionEnd ?? chatInput.value.length;
+      chatInput.value = chatInput.value.slice(0, start) + em + chatInput.value.slice(end);
+      chatInput.focus();
+      const pos = start + em.length;
+      chatInput.setSelectionRange(pos, pos);
+      emojiPicker.style.display = "none";
+    };
+    document.addEventListener("click", (e) => {
+      if (!emojiPicker.contains(e.target) && e.target !== emojiBtn) {
+        emojiPicker.style.display = "none";
+      }
+    });
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function formatChatMessageHtml(raw) {
+      const str = String(raw || "");
+      if (str.startsWith("[[TG_MEDIA:") && str.endsWith("]]")) {
+        try {
+          const payload = JSON.parse(str.slice(11, -2));
+          if (payload.type === "sticker") {
+            const fb = escHtml(payload.emoji || "✨");
+            if (!payload.fileId) return `<span style="font-size:32px;line-height:1.1;">${fb}</span>`;
+            const url = `${API_URL}/api/media/${encodeURIComponent(payload.fileId)}`;
+            return `<img src="${url}" alt="${fb}" style="max-width:110px;max-height:110px;border-radius:6px;display:block;" onerror="this.outerHTML='<span style=font-size:32px>${fb}</span>'" />`;
+          }
+          if (payload.type === "photo") {
+            const url = `${API_URL}/api/media/${encodeURIComponent(payload.fileId)}`;
+            const cap = payload.caption ? `<div style="margin-top:4px;">${escHtml(payload.caption)}</div>` : "";
+            return `<img src="${url}" alt="Фото" style="max-width:100%;border-radius:6px;display:block;" onerror="this.outerHTML='<span>[Фото недоступно]</span>'" />${cap}`;
+          }
+          if (payload.type === "rich_text") {
+            const txt = payload.text || "";
+            const list = Array.isArray(payload.customEmojis) ? [...payload.customEmojis].sort((a, b) => a.offset - b.offset) : [];
+            let out = "";
+            let idx = 0;
+            for (const ce of list) {
+              if (ce.offset > idx) out += escHtml(txt.slice(idx, ce.offset));
+              const fallback = escHtml(txt.slice(ce.offset, ce.offset + ce.length) || "✨");
+              const url = `${API_URL}/api/media/${encodeURIComponent(ce.fileId)}`;
+              out += `<img src="${url}" alt="${fallback}" style="width:20px;height:20px;vertical-align:middle;display:inline-block;" onerror="this.outerHTML='${fallback}'" />`;
+              idx = ce.offset + ce.length;
+            }
+            if (idx < txt.length) out += escHtml(txt.slice(idx));
+            return out;
+          }
+        } catch {}
+      }
+      return escHtml(str);
+    }
 
     function renderChat(history) {
       if (!history || !history.length) return;
       chatMsgs.innerHTML = history.map(m =>
-        `<div class="c-msg ${m.from === 'client' ? 'c-client' : 'c-admin'}">${String(m.text).replace(/</g, '&lt;')}</div>`
+        `<div class="c-msg ${m.from === 'client' ? 'c-client' : 'c-admin'}">${formatChatMessageHtml(m.text)}</div>`
       ).join("");
       chatMsgs.scrollTop = chatMsgs.scrollHeight;
     }
