@@ -1,7 +1,7 @@
 ﻿{
     "versionCode":  3,
-    "versionName":  "1.1.1",
+    "versionName":  "1.2.0",
     "apkUrl":  "https://ahmad270708.github.io/inzhsistem/app/inzhsistem.apk",
-    "changelog":  "Полная двусторонняя синхронизация с Telegram-ботом и сайтом (телефон +7 905 419-65-56, цены, калькулятор, галерея, офлайн-кэш).",
+    "changelog":  "Гибридный WebView-режим 1-в-1 как сайт: все услуги, калькулятор, галерея работ, чат с ИИ и инженером, загрузка фото и автообновление.",
     "forceUpdate":  false
 }

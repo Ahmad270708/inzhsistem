@@ -30,6 +30,14 @@
         if (window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)) {
           document.documentElement.classList.add("is-standalone");
         }
+        var isApp = false;
+        try {
+          isApp = new URLSearchParams(window.location.search).get("app") === "1" || sessionStorage.getItem("inzh_app_mode") === "1";
+          if (isApp) {
+            sessionStorage.setItem("inzh_app_mode", "1");
+            document.documentElement.classList.add("is-app");
+          }
+        } catch (err) {}
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "dark");
       }
@@ -1085,6 +1093,17 @@
     html.is-standalone .header { padding-top: max(12px, env(safe-area-inset-top)); }
     html.is-standalone #chat-btn { bottom: calc(20px + env(safe-area-inset-bottom)); }
     html.is-standalone #chat-box { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    html.is-app .android-install-box,
+    html.is-app #view-mode-toggle { display: none !important; }
+    html.is-app body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    html.is-app .header { padding-top: max(12px, env(safe-area-inset-top)); }
+    html.is-app #chat-btn { bottom: calc(20px + env(safe-area-inset-bottom)); }
+    html.is-app #chat-box { bottom: calc(76px + env(safe-area-inset-bottom)); }
   </style>
 </head>
 <body>
@@ -1610,7 +1629,7 @@
             <span>Выезд на осмотр</span>
             <strong>В течение 24 часов</strong>
           </div>
-          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border-subtle);">
+          <div class="android-install-box" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border-subtle);">
             <a href="./app/inzhsistem.apk" download="inzhsistem.apk" class="btn btn-primary btn-sm" style="display:inline-flex;align-items:center;gap:8px;width:100%;justify-content:center;">
               <span>📱</span>
               <span>Установить приложение для Android</span>
@@ -2141,6 +2160,25 @@
     chatBtn.onclick = () => toggleChat();
     document.getElementById("hero-chat-btn").onclick = () => toggleChat(true);
     document.getElementById("chat-close").onclick = () => toggleChat(false);
+
+    window.handleAppBack = function() {
+      const lb = document.getElementById("lightbox");
+      if (lb && lb.classList.contains("open")) {
+        if (typeof closeLightbox === "function") closeLightbox();
+        else lb.classList.remove("open");
+        return "closed";
+      }
+      if (chatBox && chatBox.style.display === "flex") {
+        toggleChat(false);
+        return "closed";
+      }
+      const mm = document.getElementById("mobile-menu");
+      if (mm && mm.classList.contains("open")) {
+        mm.classList.remove("open");
+        return "closed";
+      }
+      return "none";
+    };
 
     document.getElementById("chat-form").onsubmit = async (e) => {
       e.preventDefault();
