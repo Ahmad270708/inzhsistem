@@ -1028,6 +1028,10 @@
     .c-msg { max-width: 84%; padding: 10px 13px; border-radius: 12px; line-height: 1.45; word-break: break-word; }
     .c-client { align-self: flex-end; background: var(--accent); color: #FFFFFF; font-weight: 500; border-bottom-right-radius: 4px; }
     .c-admin { align-self: flex-start; background: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border-subtle); border-bottom-left-radius: 4px; }
+    .c-role { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; margin-bottom: 4px; letter-spacing: 0.01em; }
+    .c-role-ai { color: var(--text-secondary); }
+    .c-role-engineer { color: var(--accent-bright); }
+    .c-role-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--status-ok); display: inline-block; flex-shrink: 0; }
     #chat-form { display: flex; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); }
     #chat-input {
       flex: 1;
@@ -1651,7 +1655,10 @@
       <span id="chat-close" style="cursor:pointer;opacity:0.7;font-size:16px;">✕</span>
     </div>
     <div id="chat-msgs">
-      <div class="c-msg c-admin">Здравствуйте! Подскажите тип объекта и какие системы нужны — ответим в течение 5 минут.</div>
+      <div class="c-msg c-admin">
+        <div class="c-role c-role-ai">Менеджер</div>
+        Здравствуйте! Подскажите тип объекта и какие системы нужны — ответим в течение 5 минут.
+      </div>
     </div>
     <div id="emoji-picker" style="display:none;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--bg-subtle);border-top:1px solid var(--border-subtle);"></div>
     <form id="chat-form">
@@ -2086,9 +2093,16 @@
 
     function renderChat(history) {
       if (!history || !history.length) return;
-      chatMsgs.innerHTML = history.map(m =>
-        `<div class="c-msg ${m.from === 'client' ? 'c-client' : 'c-admin'}">${formatChatMessageHtml(m.text)}</div>`
-      ).join("");
+      chatMsgs.innerHTML = history.map(m => {
+        if (m.from === 'client') {
+          return `<div class="c-msg c-client">${formatChatMessageHtml(m.text)}</div>`;
+        }
+        const isEngineer = m.authorRole === 'engineer';
+        const roleBadge = isEngineer
+          ? `<div class="c-role c-role-engineer"><span class="c-role-dot"></span>Инженер</div>`
+          : `<div class="c-role c-role-ai">Менеджер</div>`;
+        return `<div class="c-msg c-admin">${roleBadge}${formatChatMessageHtml(m.text)}</div>`;
+      }).join("");
       chatMsgs.scrollTop = chatMsgs.scrollHeight;
     }
 
