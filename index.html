@@ -529,6 +529,24 @@
     }
     .bento-span-6 { grid-column: span 6; }
     .bento-span-12 { grid-column: span 12; }
+    .featured-service {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: stretch;
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+    }
+    .featured-service .service-photo {
+      aspect-ratio: auto;
+      min-height: 300px;
+      height: 100%;
+    }
+    .featured-badge {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 6px 16px var(--accent-glow);
+    }
     .service-photo {
       position: relative;
       aspect-ratio: 16 / 9;
@@ -1007,7 +1025,9 @@
     @media (max-width: 980px) {
       .nav, .header-actions .header-phone { display: none; }
       .burger { display: flex; }
-      .hero-split, .contacts-card { grid-template-columns: 1fr; gap: 32px; }
+      .hero-split, .contacts-card, .featured-service { grid-template-columns: 1fr; gap: 32px; }
+      .featured-service { gap: 0; }
+      .featured-service .service-photo { min-height: 220px; }
       .bento-span-6, .bento-span-12 { grid-column: span 12; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .quiz-options { grid-template-columns: repeat(2, 1fr); }
@@ -1174,6 +1194,29 @@
       </div>
 
       <div class="bento-grid">
+        <div class="eng-card bento-card featured-service reveal">
+          <div class="service-photo">
+            <img src="./img/hero-bg.jpg" alt="Слаботочные системы под ключ — монтаж щитов и кабельных трасс" loading="lazy" />
+            <span class="service-badge featured-badge">СЛАБОТОЧНЫЕ СИСТЕМЫ</span>
+          </div>
+          <div class="bento-card-body">
+            <div>
+              <h3>Слаботочные системы под ключ</h3>
+              <ul class="service-list">
+                <li>Монтаж слаботочных щитов, прокладка и расключение кабельных трасс</li>
+                <li>Локальные сети (ЛВС), телефония, домофония и телевидение</li>
+                <li>Промышленная автоматизация и диспетчеризация инженерных систем</li>
+              </ul>
+            </div>
+            <div class="bento-tags">
+              <span class="price-pill" id="price-lowvolt">от 20 000 ₽</span>
+              <span class="tag">Слаботочные щиты</span>
+              <span class="tag">Телефония и домофония</span>
+              <span class="tag">Диспетчеризация</span>
+            </div>
+          </div>
+        </div>
+
         <div class="eng-card bento-card bento-span-6 reveal">
           <div class="service-photo">
             <img src="./img/service-cctv.jpg" alt="IP-видеонаблюдение и видеоаналитика" loading="lazy" />
@@ -1296,6 +1339,7 @@
 
       <div class="gallery-filters" id="gallery-filters">
         <button class="filter-pill active" data-cat="all">Все работы</button>
+        <button class="filter-pill" data-cat="lowvolt">Слаботочные системы</button>
         <button class="filter-pill" data-cat="cctv">Видеонаблюдение</button>
         <button class="filter-pill" data-cat="skud">СКУД</button>
         <button class="filter-pill" data-cat="aps">АПС (Пожарная сигнализация)</button>
@@ -1646,6 +1690,7 @@
           }
         });
         const priceMap = {
+          price_lowvolt: "price-lowvolt",
           price_cctv: "price-cctv",
           price_aps: "price-aps",
           price_skud: "price-skud",
@@ -1709,6 +1754,7 @@
       const cat = String(item.category || "").toLowerCase();
       const cap = String(item.caption || "").toLowerCase();
       const hay = cat + " " + cap;
+      if (filterKey === "lowvolt") return /слаботоч|щит|кабел|домофон|телефон|автоматиз|диспетчер|тв/.test(hay);
       if (filterKey === "cctv") return /видео|cctv|камер/.test(hay);
       if (filterKey === "skud") return /скуд|доступ|турникет|домофон/.test(hay);
       if (filterKey === "aps") return /пожар|апс|соуэ/.test(hay);
