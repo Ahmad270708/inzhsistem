@@ -3,1522 +3,1372 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ИНЖСИСТЕМ — Слаботочные системы, АПС и видеонаблюдение под ключ</title>
-  <meta name="description" content="Проектирование и монтаж слаботочных систем, пожарной сигнализации (АПС, СОУЭ), видеонаблюдения и СКУД для новостроек, коммерческих и частных объектов." />
-
-  <!-- Google Fonts: Manrope & JetBrains Mono -->
+  <title>ИНЖСИСТЕМ — Слаботочные системы, АПС, СКУД и видеонаблюдение под ключ</title>
+  <meta name="description" content="Проектирование, монтаж и обслуживание систем безопасности: IP-видеонаблюдение, пожарная сигнализация АПС, СКУД и СКС для бизнеса и промышленных объектов." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            graphite: {
-              DEFAULT: '#12161C',
-              light: '#1B212B',
-              border: '#262E3B',
-            },
-            concrete: '#F4F5F7',
-            borderline: '#DCE1E7',
-            charcoal: '#1A2029',
-            slate muted: '#5A6575',
-            signal: {
-              DEFAULT: '#D44D1B',
-              hover: '#B83E12',
-            },
-          },
-        },
-      },
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Subtle architectural blueprint grid for dark sections */
-    .blueprint-grid {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
+    :root {
+      --bg-base: #0B0F19;
+      --bg-surface: #111827;
+      --bg-glass: rgba(17, 24, 39, 0.72);
+      --bg-glass-hover: rgba(23, 32, 48, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(249, 115, 22, 0.45);
+      --accent: #F97316;
+      --accent-hover: #EA580C;
+      --accent-glow: rgba(249, 115, 22, 0.25);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
-    /* Fine technical grid for project schematic headers */
-    .schematic-grid {
-      background-image:
-        linear-gradient(to right, rgba(220, 225, 231, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(220, 225, 231, 0.08) 1px, transparent 1px);
-      background-size: 20px 20px;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Custom industrial range slider */
-    input[type="range"].eng-slider {
-      -webkit-appearance: none;
-      appearance: none;
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Manrope', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .container {
       width: 100%;
-      height: 4px;
-      background: #DCE1E7;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-glass-hover);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 24px -6px var(--accent-glow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0B0F19;
+      box-shadow: 0 8px 24px -6px var(--accent-glow);
+    }
+    .btn-primary:hover {
+      background: #FB923C;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -4px rgba(249, 115, 22, 0.45);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .btn-sm { padding: 10px 18px; font-size: 14px; }
+
+    /* Section Badge & Title */
+    .section { padding: 96px 0; position: relative; }
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.1);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      color: #FB923C;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .section-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 16px;
+      max-width: 640px;
+    }
+
+    /* Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #F97316 0%, #C2410C 100%);
+      display: grid;
+      place-items: center;
+      color: #0B0F19;
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.35);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+    .nav a:hover { color: var(--text-primary); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-phone {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: color 0.2s;
+    }
+    .header-phone:hover { color: var(--accent); }
+    .burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px;
+      background: #0F1523;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 15px; font-weight: 500; color: var(--text-secondary); padding: 6px 0; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 100px 0 88px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+      animation: gridDrift 24s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes gridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 48px 48px; }
+    }
+    .hero-glow {
+      position: absolute;
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 760px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.16) 0%, rgba(17, 24, 39, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5.2vw, 60px);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 22px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #F97316, #FDBA74);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-secondary);
+      max-width: 660px;
+      margin-bottom: 34px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .stat-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(17, 24, 39, 0.6);
+      border: 1px solid var(--border-subtle);
+    }
+    .stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Bento Grid Services */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 44px;
+    }
+    .bento-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .bento-span-7 { grid-column: span 7; }
+    .bento-span-5 { grid-column: span 5; }
+    .bento-span-4 { grid-column: span 4; }
+    .bento-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+    }
+    .bento-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .bento-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+    .bento-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+    }
+
+    /* Gallery */
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 32px 0 28px;
+    }
+    .filter-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+    .filter-pill:hover { border-color: var(--border-accent); color: var(--text-primary); }
+    .filter-pill.active {
+      background: var(--accent);
+      color: #0B0F19;
+      border-color: var(--accent);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .gallery-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      position: relative;
+      group: true;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+    }
+    .gallery-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #0F172A;
+    }
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .gallery-item:hover .gallery-img-wrap img { transform: scale(1.06); }
+    .gallery-meta { padding: 16px; }
+    .gallery-cat {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .gallery-cap { font-size: 14px; color: var(--text-primary); font-weight: 500; }
+    .gallery-empty {
+      padding: 56px 24px;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      background: rgba(17, 24, 39, 0.4);
+      color: var(--text-secondary);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(5, 8, 15, 0.92);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 960px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      object-fit: contain;
+    }
+    .lightbox-info { margin-top: 14px; }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+    }
+    .lightbox-close:hover { background: var(--accent); color: #0B0F19; }
+
+    /* Quiz Calculator */
+    .quiz-wrap {
+      margin-top: 40px;
+      padding: 36px;
+    }
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 16px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #F97316, #FB923C);
+      width: 25%;
+      transition: width 0.35s ease;
+    }
+    .quiz-step { display: none; }
+    .quiz-step.active { display: block; animation: fadeUp 0.3s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 22px 0 28px;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s;
+    }
+    .quiz-opt:hover { border-color: rgba(249, 115, 22, 0.5); background: rgba(255, 255, 255, 0.06); }
+    .quiz-opt.selected {
+      border-color: var(--accent);
+      background: rgba(249, 115, 22, 0.12);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .quiz-opt strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .quiz-opt span { font-size: 13px; color: var(--text-secondary); }
+    .quiz-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 22px 0;
+    }
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 15, 25, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+      font-size: 15px;
       outline: none;
-      border-radius: 2px;
+      transition: border-color 0.2s;
     }
-    input[type="range"].eng-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      background: #D44D1B;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 1px 4px rgba(18, 22, 28, 0.3);
-      cursor: pointer;
-      border-radius: 2px;
+    .input-field:focus { border-color: var(--accent); }
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    input[type="range"].eng-slider::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
-      background: #D44D1B;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 1px 4px rgba(18, 22, 28, 0.3);
-      cursor: pointer;
-      border-radius: 2px;
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 40px;
+    }
+    .process-card { padding: 24px; }
+    .process-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    /* Footer & Contacts */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 64px 0 40px;
+      background: #080B12;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Chat Widget */
+    #chat-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #0B0F19;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 12px 32px rgba(249, 115, 22, 0.38);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    #chat-btn:hover { transform: translateY(-2px); background: #FB923C; }
+    .chat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #0B0F19;
+      animation: pulseDot 1.8s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.3); }
+    }
+    #chat-box {
+      display: none;
+      position: fixed;
+      right: 22px;
+      bottom: 82px;
+      z-index: 999;
+      width: 350px;
+      max-width: calc(100vw - 32px);
+      height: 450px;
+      background: rgba(17, 24, 39, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    #chat-head {
+      background: rgba(11, 15, 25, 0.9);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    #chat-msgs {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .c-msg { max-width: 84%; padding: 10px 13px; border-radius: 12px; line-height: 1.45; word-break: break-word; }
+    .c-client { align-self: flex-end; background: var(--accent); color: #0B0F19; font-weight: 500; border-bottom-right-radius: 4px; }
+    .c-admin { align-self: flex-start; background: #1E293B; color: #F1F5F9; border: 1px solid rgba(255,255,255,0.08); border-bottom-left-radius: 4px; }
+    #chat-form { display: flex; border-top: 1px solid var(--border-subtle); background: #0B0F19; }
+    #chat-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      padding: 13px 14px;
+      font-size: 13px;
+      outline: none;
+    }
+    #chat-send {
+      background: var(--accent);
+      color: #0B0F19;
+      padding: 0 18px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav, .header-actions .header-phone { display: none; }
+      .burger { display: flex; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .bento-span-7, .bento-span-5, .bento-span-4 { grid-column: span 12; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .quiz-options { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .section { padding: 64px 0; }
+      .hero { padding: 64px 0; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .quiz-wrap { padding: 22px; }
+      .quiz-options, .quiz-inputs, .process-grid { grid-template-columns: 1fr; }
+      .header-actions .btn { display: none; }
     }
   </style>
 </head>
-<body class="bg-white text-[#1A2029] font-sans antialiased selection:bg-[#D44D1B] selection:text-white overflow-x-hidden">
+<body>
 
-  <!-- ==================== 1. STICKY TOP HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#DCE1E7]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 lg:h-20">
-        <!-- Brand Mark -->
-        <a href="#" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-9 h-9 bg-[#12161C] flex items-center justify-center rounded-sm shrink-0 group-hover:bg-[#D44D1B] transition-colors">
-            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-              <rect x="3" y="3" width="7" height="7" />
-              <rect x="14" y="3" width="7" height="7" />
-              <rect x="3" y="14" width="7" height="7" />
-              <path d="M14 17.5h7M17.5 14v7" />
-            </svg>
-          </div>
-          <div class="leading-tight">
-            <div class="text-base sm:text-lg font-extrabold tracking-tight text-[#12161C]">ИНЖСИСТЕМ</div>
-            <div class="text-[11px] font-medium text-[#5A6575] tracking-wide">Слаботочные системы и безопасность</div>
-          </div>
-        </a>
+  <!-- Sticky Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </span>
+        <span>ИНЖСИСТЕМ</span>
+      </a>
 
-        <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#1A2029]">
-          <a href="#services" class="hover:text-[#D44D1B] transition-colors">Услуги</a>
-          <a href="#segments" class="hover:text-[#D44D1B] transition-colors">Застройщикам</a>
-          <a href="#projects" class="hover:text-[#D44D1B] transition-colors">Объекты</a>
-          <a href="#calculator" class="hover:text-[#D44D1B] transition-colors">Расчёт сметы</a>
-          <a href="#contacts" class="hover:text-[#D44D1B] transition-colors">Контакты</a>
-        </nav>
+      <nav class="nav">
+        <a href="#services">Услуги</a>
+        <a href="#gallery">Выполненные работы</a>
+        <a href="#quiz">Калькулятор</a>
+        <a href="#process">Этапы работы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
 
-        <!-- Right Actions -->
-        <div class="hidden md:flex items-center gap-5">
-          <a href="tel:+79990000000" class="font-mono text-sm font-semibold text-[#12161C] hover:text-[#D44D1B] transition-colors">
-            +7 (999) 000-00-00
-          </a>
-          <button
-            type="button"
-            onclick="openCallbackModal('Вызов инженера из шапки сайта')"
-            class="px-4 py-2.5 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm font-semibold rounded-sm transition-colors cursor-pointer"
-          >
-            Вызвать инженера
-          </button>
-        </div>
-
-        <!-- Mobile Menu Button -->
-        <button
-          id="mobileMenuBtn"
-          type="button"
-          aria-label="Открыть меню"
-          class="lg:hidden p-2 text-[#12161C] border border-[#DCE1E7] rounded-sm hover:bg-[#F4F5F7]"
-        >
-          <svg id="menuIconOpen" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-          <svg id="menuIconClose" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+      <div class="header-actions">
+        <a href="tel:+79990000000" class="header-phone">+7 (999) 000-00-00</a>
+        <a href="#quiz" class="btn btn-primary btn-sm">Рассчитать смету</a>
+        <button class="burger" id="burger-btn" aria-label="Меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
         </button>
       </div>
     </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#DCE1E7] bg-white">
-      <div class="px-4 py-5 space-y-4">
-        <nav class="flex flex-col space-y-3 text-base font-semibold text-[#1A2029]">
-          <a href="#services" class="mobile-nav-link py-1 hover:text-[#D44D1B]">Услуги</a>
-          <a href="#segments" class="mobile-nav-link py-1 hover:text-[#D44D1B]">Застройщикам</a>
-          <a href="#projects" class="mobile-nav-link py-1 hover:text-[#D44D1B]">Объекты</a>
-          <a href="#calculator" class="mobile-nav-link py-1 hover:text-[#D44D1B]">Расчёт сметы</a>
-          <a href="#contacts" class="mobile-nav-link py-1 hover:text-[#D44D1B]">Контакты</a>
-        </nav>
-        <div class="pt-4 border-t border-[#DCE1E7] flex flex-col gap-3">
-          <a href="tel:+79990000000" class="font-mono text-base font-semibold text-[#12161C]">+7 (999) 000-00-00</a>
-          <button
-            type="button"
-            onclick="openCallbackModal('Вызов инженера (мобильное меню)')"
-            class="w-full py-3 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm font-semibold rounded-sm transition-colors"
-          >
-            Вызвать инженера
-          </button>
-        </div>
-      </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#services">Услуги</a>
+      <a href="#gallery">Выполненные работы</a>
+      <a href="#quiz">Калькулятор стоимости</a>
+      <a href="#process">Этапы работы</a>
+      <a href="#contacts">Контакты</a>
+      <a href="tel:+79990000000" class="header-phone" style="display:block;padding:8px 0;">+7 (999) 000-00-00</a>
     </div>
   </header>
 
-  <main>
-    <!-- ==================== 2. HERO SECTION ==================== -->
-    <section class="relative bg-[#12161C] text-white blueprint-grid border-b border-[#262E3B]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12 lg:pt-24 lg:pb-20">
-        <div class="max-w-4xl">
-          <!-- Monospace Eyebrow -->
-          <div class="inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] tracking-wider text-[#B4BCC8] uppercase mb-6">
-            <span class="w-2 h-2 bg-[#D44D1B] inline-block shrink-0"></span>
-            <span>МОНТАЖ И ПУСКОНАЛАДКА · НОВОСТРОЙКИ · КОММЕРЦИЯ · ЧАСТНЫЕ ОБЪЕКТЫ</span>
-          </div>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="container hero-content">
+      <div class="section-badge">Промышленный монтаж слаботочных систем</div>
+      <h1>Инженерная безопасность и <span>слаботочные сети</span> под ключ</h1>
+      <p class="hero-desc">
+        Проектируем и монтируем IP-видеонаблюдение, пожарную сигнализацию (АПС), СКУД и СКС для складов, офисов, производств и жилых комплексов с гарантией 3 года и полным комплектом исполнительной документации.
+      </p>
+      <div class="hero-cta">
+        <a href="#quiz" class="btn btn-primary">
+          Рассчитать стоимость
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <button type="button" class="btn btn-secondary" id="hero-chat-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Чат с инженером
+        </button>
+      </div>
 
-          <!-- H1 -->
-          <h1 class="text-3xl sm:text-4xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12] text-white mb-6">
-            Проектирование и монтаж слаботочных систем, пожарной сигнализации и видеонаблюдения
-          </h1>
-
-          <!-- Subtitle -->
-          <p class="text-base sm:text-lg text-[#B4BCC8] leading-relaxed max-w-3xl mb-10">
-            Берём на себя полный цикл: от прокладки кабельных трасс в строящихся ЖК до запуска видеонаблюдения в офисе или магазине. Работаем по договору, готовим исполнительную документацию и сдаём объекты технадзору и МЧС.
-          </p>
-
-          <!-- CTAs -->
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a
-              href="#calculator"
-              class="inline-flex items-center justify-center px-7 py-4 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm sm:text-base font-semibold rounded-sm transition-colors"
-            >
-              Рассчитать стоимость
-              <svg class="w-4 h-4 ml-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-            <button
-              type="button"
-              onclick="openCallbackModal('Обсудить объект с инженером (Hero)')"
-              class="inline-flex items-center justify-center px-7 py-4 border border-white/30 hover:border-white text-white text-sm sm:text-base font-semibold rounded-sm transition-colors cursor-pointer"
-            >
-              Обсудить объект с инженером
-            </button>
-          </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-val" data-count="140" data-suffix="+">0</div>
+          <div class="stat-label">Реализованных объектов</div>
         </div>
-
-        <!-- Bottom Technical Strip (4 bordered cells) -->
-        <div class="mt-14 lg:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#262E3B] bg-[#12161C]/90">
-          <div class="p-5 border-b sm:border-b lg:border-b-0 sm:border-r border-[#262E3B]">
-            <div class="font-mono text-xs text-[#D44D1B] mb-1.5">01 / ДОКУМЕНТЫ</div>
-            <div class="text-sm font-bold text-white">Работа по договору · НДС / УСН</div>
-          </div>
-          <div class="p-5 border-b lg:border-b-0 lg:border-r border-[#262E3B]">
-            <div class="font-mono text-xs text-[#D44D1B] mb-1.5">02 / ОТЧЁТНОСТЬ</div>
-            <div class="text-sm font-bold text-white">Исполнительная документация · КС-2, КС-3</div>
-          </div>
-          <div class="p-5 border-b sm:border-b-0 sm:border-r border-[#262E3B]">
-            <div class="font-mono text-xs text-[#D44D1B] mb-1.5">03 / ПРИЁМКА</div>
-            <div class="text-sm font-bold text-white">Сдача проверок · Технадзор и МЧС</div>
-          </div>
-          <div class="p-5">
-            <div class="font-mono text-xs text-[#D44D1B] mb-1.5">04 / ОБЯЗАТЕЛЬСТВА</div>
-            <div class="text-sm font-bold text-white">Гарантия на монтаж · от 24 месяцев</div>
-          </div>
+        <div class="stat-card">
+          <div class="stat-val" data-count="100" data-suffix="%">0</div>
+          <div class="stat-label">Сдача проверок МЧС</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" data-count="36" data-suffix=" мес">0</div>
+          <div class="stat-label">Гарантия на монтаж</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">24/7</div>
+          <div class="stat-label">Техподдержка и сервис</div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ==================== 3. TWO-TRACK SEGMENT SECTION ==================== -->
-    <section id="segments" class="py-16 lg:py-24 bg-[#F4F5F7] border-b border-[#DCE1E7]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-10 lg:mb-14">
-          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#D44D1B] mb-2">СЕГМЕНТЫ РАБОТЫ</div>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#12161C]">
-            Работаем с объектами любого масштаба
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-          <!-- Card 01 -->
-          <div class="bg-white border border-[#DCE1E7] p-6 sm:p-8 lg:p-10 flex flex-col justify-between rounded-sm">
-            <div>
-              <div class="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-[#DCE1E7]">
-                <span class="font-mono text-sm font-semibold text-[#12161C]">01</span>
-                <span class="font-mono text-xs font-semibold uppercase tracking-wider px-2.5 py-1 bg-[#12161C] text-white rounded-sm">
-                  Застройщикам и генподрядчикам
-                </span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-[#12161C] mb-4">
-                Крупные объекты и новостройки
-              </h3>
-              <p class="text-sm text-[#5A6575] mb-6 leading-relaxed">
-                Выполняем подрядные работы в строящихся многоквартирных домах, жилых комплексах, логистических центрах и на производствах.
-              </p>
-              <ul class="space-y-3 text-sm text-[#1A2029]">
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
-                  <span>Прокладка магистральных стояков и кабельных лотков на этапе строительства</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
-                  <span>Монтаж АПС, СОУЭ, IP-домофонии и видеонаблюдения в МОП и дворах</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
-                  <span>Строгое соблюдение графика СМР, работа бригадами без срывов сроков</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
-                  <span>Полный комплект исполнительной документации (ИД), закрытие КС-2/КС-3, безналичный расчёт</span>
-                </li>
-              </ul>
-            </div>
-            <div class="mt-8 pt-6 border-t border-[#DCE1E7]">
-              <button
-                type="button"
-                onclick="openCallbackModal('Запрос для застройщика / крупного объекта')"
-                class="inline-flex items-center text-sm font-bold text-[#D44D1B] hover:text-[#B83E12] transition-colors cursor-pointer"
-              >
-                Отправить проект или ТЗ на расчёт
-                <svg class="w-4 h-4 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Card 02 -->
-          <div class="bg-white border border-[#DCE1E7] p-6 sm:p-8 lg:p-10 flex flex-col justify-between rounded-sm">
-            <div>
-              <div class="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-[#DCE1E7]">
-                <span class="font-mono text-sm font-semibold text-[#12161C]">02</span>
-                <span class="font-mono text-xs font-semibold uppercase tracking-wider px-2.5 py-1 bg-[#F4F5F7] text-[#1A2029] border border-[#DCE1E7] rounded-sm">
-                  Офисы, магазины, дома
-                </span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-[#12161C] mb-4">
-                Малый бизнес и частные объекты
-              </h3>
-              <p class="text-sm text-[#5A6575] mb-6 leading-relaxed">
-                Оперативно оснащаем торговые точки, офисы, пункты выдачи, автосервисы и частные коттеджи надёжными системами безопасности.
-              </p>
-              <ul class="space-y-3 text-sm text-[#1A2029]">
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
-                  <span>Выезд инженера на осмотр и подготовка понятной сметы за 24 часа</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
-                  <span>Аккуратный монтаж за 1–2 дня без пыли и штробления при готовом ремонте</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
-                  <span>Настройка удалённого просмотра камер и архива со смартфона</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 bg-[#D44D1B] mt-2 shrink-0"></span>
-                  <span>Фиксированная цена в договоре без скрытых доплат после начала работ</span>
-                </li>
-              </ul>
-            </div>
-            <div class="mt-8 pt-6 border-t border-[#DCE1E7]">
-              <button
-                type="button"
-                onclick="openCallbackModal('Запрос для малого бизнеса / частного объекта')"
-                class="inline-flex items-center text-sm font-bold text-[#D44D1B] hover:text-[#B83E12] transition-colors cursor-pointer"
-              >
-                Вызвать инженера на объект
-                <svg class="w-4 h-4 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
+  <!-- Bento Services -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-badge">Компетенции</div>
+        <h2 class="section-title">Системы безопасности и связи</h2>
+        <p class="section-sub">Единый подрядчик от обследования объекта и проекта до пусконаладки и сервисного обслуживания.</p>
       </div>
-    </section>
 
-    <!-- ==================== 4. SERVICES SECTION ==================== -->
-    <section id="services" class="py-16 lg:py-24 bg-white border-b border-[#DCE1E7]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 lg:mb-14 gap-4">
+      <div class="bento-grid">
+        <div class="glass-card bento-card bento-span-7 reveal">
           <div>
-            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#D44D1B] mb-2">КОМПЕТЕНЦИИ</div>
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#12161C]">
-              Основные направления
-            </h2>
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <h3>IP-видеонаблюдение и видеоаналитика</h3>
+            <p>Построение систем контроля периметра, складов и торговых залов. Камеры 4K, ночная ИК-подсветка, распознавание номеров и удалённый доступ со смартфона.</p>
           </div>
-          <p class="text-sm text-[#5A6575] max-w-md">
-            Соблюдаем требования СП, ГОСТ и регламенты производителей оборудования. Поставляем сертифицированные комплектующие.
+          <div class="bento-tags">
+            <span class="tag">Hikvision / Dahua / Trassir</span>
+            <span class="tag">Архив до 90 дней</span>
+            <span class="tag">PoE-коммутация</span>
+          </div>
+        </div>
+
+        <div class="glass-card bento-card bento-span-5 reveal">
+          <div>
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            </div>
+            <h3>Пожарная сигнализация (АПС и СОУЭ)</h3>
+            <p>Проектирование и монтаж адресных систем пожарной сигнализации и оповещения по ГОСТ и СП 484.1311500.</p>
+          </div>
+          <div class="bento-tags">
+            <span class="tag">Болид / Рубеж</span>
+            <span class="tag">Лицензия МЧС</span>
+          </div>
+        </div>
+
+        <div class="glass-card bento-card bento-span-4 reveal">
+          <div>
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>СКУД, турникеты и домофония</h3>
+            <p>Контроль доступа по картам, биометрии, Face ID. Интеграция с учётом рабочего времени и 1С.</p>
+          </div>
+          <div class="bento-tags">
+            <span class="tag">Sigur / Perco</span>
+            <span class="tag">Шлагбаумы</span>
+          </div>
+        </div>
+
+        <div class="glass-card bento-card bento-span-4 reveal">
+          <div>
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <h3>СКС, ЛВС и серверные шкафы</h3>
+            <p>Структурированные кабельные сети Cat 5e/6, оптоволокно, сборка и маркировка телеком-стоек, бесшовный Wi-Fi.</p>
+          </div>
+          <div class="bento-tags">
+            <span class="tag">Оптоволокно</span>
+            <span class="tag">Тестирование Fluke</span>
+          </div>
+        </div>
+
+        <div class="glass-card bento-card bento-span-4 reveal">
+          <div>
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3>Техническое обслуживание</h3>
+            <p>Регламентный сервис, аудит действующих систем, оперативный выезд инженера и ведение журналов ТО.</p>
+          </div>
+          <div class="bento-tags">
+            <span class="tag">SLA от 4 часов</span>
+            <span class="tag">Аудит</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section" id="gallery" style="border-top: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-badge">Портфолио</div>
+        <h2 class="section-title">Выполненные работы</h2>
+        <p class="section-sub">Реальные фотографии с наших объектов, загружаемые напрямую из инженерного Telegram-журнала.</p>
+      </div>
+
+      <div class="gallery-filters" id="gallery-filters">
+        <button class="filter-pill active" data-cat="all">Все</button>
+      </div>
+
+      <div id="gallery-container" class="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">✕</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-info">
+        <div class="gallery-cat" id="lightbox-cat"></div>
+        <div class="gallery-cap" id="lightbox-cap" style="font-size:16px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive 4-Step Quiz -->
+  <section class="section" id="quiz" style="border-top: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-badge">Расчёт стоимости</div>
+        <h2 class="section-title">Калькулятор сметы за 1 минуту</h2>
+        <p class="section-sub">Ответьте на 4 вопроса — инженер подготовит предварительный расчёт и спецификацию оборудования.</p>
+      </div>
+
+      <div class="glass-card quiz-wrap reveal">
+        <div class="quiz-progress">
+          <span class="font-mono" id="quiz-step-label" style="font-size:13px;color:var(--accent);font-weight:700;">ШАГ 1 / 4</span>
+          <div class="progress-track"><div class="progress-fill" id="quiz-progress-fill"></div></div>
+        </div>
+
+        <form id="quiz-form">
+          <!-- Step 1 -->
+          <div class="quiz-step active" data-step="1">
+            <h3>1. Выберите тип объекта</h3>
+            <div class="quiz-options" data-field="objectType">
+              <button type="button" class="quiz-opt selected" data-value="Склад / Логистика"><strong>Склад / Логистика</strong><span>Ангары, терминалы, рампы</span></button>
+              <button type="button" class="quiz-opt" data-value="Офис / БЦ"><strong>Офис / Бизнес-центр</strong><span>Кабинеты, open-space, ресепшн</span></button>
+              <button type="button" class="quiz-opt" data-value="Производство / Цех"><strong>Производство / Цех</strong><span>Промышленные площадки</span></button>
+              <button type="button" class="quiz-opt" data-value="Торговый объект"><strong>Торговый объект</strong><span>Магазины, ТЦ, павильоны</span></button>
+              <button type="button" class="quiz-opt" data-value="ЖК / Многоквартирный дом"><strong>ЖК / МКД</strong><span>Подъезды, паркинг, двор</span></button>
+              <button type="button" class="quiz-opt" data-value="Частный объект"><strong>Частный объект</strong><span>Коттедж, участок, периметр</span></button>
+            </div>
+            <div class="quiz-nav">
+              <span></span>
+              <button type="button" class="btn btn-primary quiz-next">Далее →</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="quiz-step" data-step="2">
+            <h3>2. Какая система требуется?</h3>
+            <div class="quiz-options" data-field="system">
+              <button type="button" class="quiz-opt selected" data-value="Видеонаблюдение"><strong>Видеонаблюдение</strong><span>IP-камеры, регистратор, архив</span></button>
+              <button type="button" class="quiz-opt" data-value="Пожарная сигнализация (АПС)"><strong>Пожарная сигнализация</strong><span>АПС, СОУЭ, документация МЧС</span></button>
+              <button type="button" class="quiz-opt" data-value="СКУД и домофония"><strong>СКУД и домофония</strong><span>Замки, карты, турникеты</span></button>
+              <button type="button" class="quiz-opt" data-value="СКС / ЛВС и Wi-Fi"><strong>СКС / ЛВС и Wi-Fi</strong><span>Сеть, стойки, оптика</span></button>
+              <button type="button" class="quiz-opt" data-value="Комплекс систем под ключ"><strong>Комплекс под ключ</strong><span>Все слаботочные разделы</span></button>
+            </div>
+            <div class="quiz-nav">
+              <button type="button" class="btn btn-secondary quiz-prev">← Назад</button>
+              <button type="button" class="btn btn-primary quiz-next">Далее →</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="quiz-step" data-step="3">
+            <h3>3. Масштаб объекта</h3>
+            <div class="quiz-options" data-field="scale">
+              <button type="button" class="quiz-opt selected" data-value="До 300 м² (до 8 точек)"><strong>До 300 м²</strong><span>Небольшой объект / до 8 точек</span></button>
+              <button type="button" class="quiz-opt" data-value="300 – 1 000 м² (8–24 точки)"><strong>300 – 1 000 м²</strong><span>Средний объект / 8–24 точки</span></button>
+              <button type="button" class="quiz-opt" data-value="1 000 – 5 000 м² (24–64 точки)"><strong>1 000 – 5 000 м²</strong><span>Крупный объект / 24–64 точки</span></button>
+              <button type="button" class="quiz-opt" data-value="Более 5 000 м² (от 64 точек)"><strong>Более 5 000 м²</strong><span>Промышленный масштаб</span></button>
+            </div>
+            <div class="quiz-nav">
+              <button type="button" class="btn btn-secondary quiz-prev">← Назад</button>
+              <button type="button" class="btn btn-primary quiz-next">Далее →</button>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="quiz-step" data-step="4">
+            <h3>4. Куда отправить расчёт и смету?</h3>
+            <p id="quiz-summary" style="color:var(--text-secondary);font-size:14px;margin-top:8px;"></p>
+            <div class="quiz-inputs">
+              <input type="text" id="quiz-name" class="input-field" placeholder="Ваше имя" required />
+              <input type="tel" id="quiz-phone" class="input-field" placeholder="+7 (999) 000-00-00" required />
+            </div>
+            <div class="quiz-nav">
+              <button type="button" class="btn btn-secondary quiz-prev">← Назад</button>
+              <button type="submit" class="btn btn-primary" id="quiz-submit-btn">Получить расчёт</button>
+            </div>
+          </div>
+
+          <!-- Success -->
+          <div class="quiz-step" data-step="done" style="text-align:center;padding:24px 0;">
+            <div class="bento-icon" style="margin:0 auto 16px;">✓</div>
+            <h3 style="margin-bottom:8px;">Заявка отправлена инженеру!</h3>
+            <p style="color:var(--text-secondary);margin-bottom:22px;">Мы уже получили параметры объекта и свяжемся с вами в ближайшее время.</p>
+            <button type="button" class="btn btn-secondary" id="quiz-reset">Рассчитать ещё один объект</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section" id="process" style="border-top: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-badge">Прозрачный регламент</div>
+        <h2 class="section-title">Как мы работаем</h2>
+      </div>
+      <div class="process-grid">
+        <div class="glass-card process-card reveal">
+          <div class="process-num">01 / АУДИТ</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">Выезд и осмотр</h3>
+          <p style="font-size:14px;color:var(--text-secondary);">Инженер выезжает на объект, оценивает трассы, зоны контроля и готовит ТЗ.</p>
+        </div>
+        <div class="glass-card process-card reveal">
+          <div class="process-num">02 / СМЕТА</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">Проект и КП</h3>
+          <p style="font-size:14px;color:var(--text-secondary);">Фиксируем стоимость оборудования и монтажа в договоре без скрытых доплат.</p>
+        </div>
+        <div class="glass-card process-card reveal">
+          <div class="process-num">03 / МОНТАЖ</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">Аккуратная сборка</h3>
+          <p style="font-size:14px;color:var(--text-secondary);">Прокладка кабеля по ГОСТ, маркировка линий, сборка щитов и стоек.</p>
+        </div>
+        <div class="glass-card process-card reveal">
+          <div class="process-num">04 / СДАЧА</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">Пусконаладка</h3>
+          <p style="font-size:14px;color:var(--text-secondary);">Тестирование, обучение персонала, передача схем и гарантия 36 месяцев.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contacts -->
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:14px;">
+            <span class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </span>
+            <span>ИНЖСИСТЕМ</span>
+          </div>
+          <p style="color:var(--text-secondary);font-size:14px;max-width:340px;">
+            Проектирование, монтаж и сервис систем безопасности и слаботочных сетей для коммерческих и промышленных объектов.
           </p>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#DCE1E7]">
-          <!-- Service 01 -->
-          <div class="p-6 sm:p-8 lg:p-10 border-r border-b border-[#DCE1E7] hover:bg-[#F4F5F7]/60 transition-colors">
-            <div class="flex items-center justify-between mb-6">
-              <span class="font-mono text-sm font-semibold text-[#5A6575]">01</span>
-              <svg class="w-7 h-7 text-[#12161C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <circle cx="12" cy="12" r="9" />
-                <circle cx="12" cy="12" r="3" />
-                <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
-              </svg>
-            </div>
-            <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-3">
-              Пожарная сигнализация (АПС) и СОУЭ
-            </h3>
-            <p class="text-sm text-[#5A6575] leading-relaxed">
-              Проектирование, монтаж дымовых и тепловых извещателей, речевое оповещение о пожаре, пусконаладка, регламентное техническое обслуживание и подготовка объектов к проверкам МЧС.
-            </p>
+        <div>
+          <h4 style="margin-bottom:14px;font-size:15px;">Связь с инженером</h4>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">
+            <a href="tel:+79990000000" class="font-mono" style="font-weight:700;color:var(--text-primary);">+7 (999) 000-00-00</a>
+            <a href="https://t.me/inzhsistem_admin_bot" target="_blank" rel="noopener" class="tg-direct-link" style="color:var(--accent);font-weight:600;">Написать в Telegram →</a>
+            <a href="mailto:info@inzhsistem-demo.ru" style="color:var(--text-secondary);">info@inzhsistem-demo.ru</a>
           </div>
-
-          <!-- Service 02 -->
-          <div class="p-6 sm:p-8 lg:p-10 border-r border-b border-[#DCE1E7] hover:bg-[#F4F5F7]/60 transition-colors">
-            <div class="flex items-center justify-between mb-6">
-              <span class="font-mono text-sm font-semibold text-[#5A6575]">02</span>
-              <svg class="w-7 h-7 text-[#12161C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M3 7h13l5 4v6h-5l-3-2H3V7z" />
-                <circle cx="8" cy="11" r="1.5" />
-                <path d="M16 11v4" />
-              </svg>
-            </div>
-            <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-3">
-              Видеонаблюдение (IP / AHD)
-            </h3>
-            <p class="text-sm text-[#5A6575] leading-relaxed">
-              Уличные и внутренние камеры высокого разрешения, контроль периметра, подъездов, паркингов и кассовых зон. Сборка видеорегистраторов (NVR) с нужной глубиной архива и настройка доступа со смартфона.
-            </p>
-          </div>
-
-          <!-- Service 03 -->
-          <div class="p-6 sm:p-8 lg:p-10 border-r border-b border-[#DCE1E7] hover:bg-[#F4F5F7]/60 transition-colors">
-            <div class="flex items-center justify-between mb-6">
-              <span class="font-mono text-sm font-semibold text-[#5A6575]">03</span>
-              <svg class="w-7 h-7 text-[#12161C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <rect x="4" y="3" width="16" height="6" />
-                <rect x="4" y="15" width="16" height="6" />
-                <path d="M8 6h2M8 18h2M12 9v6" />
-              </svg>
-            </div>
-            <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-3">
-              Слаботочные сети и СКС
-            </h3>
-            <p class="text-sm text-[#5A6575] leading-relaxed">
-              Прокладка кабельных трасс, лотков и магистралей, сборка, расключение и маркировка телекоммуникационных шкафов, построение локальных сетей и бесшовного Wi-Fi для офисов и складов.
-            </p>
-          </div>
-
-          <!-- Service 04 -->
-          <div class="p-6 sm:p-8 lg:p-10 border-r border-b border-[#DCE1E7] hover:bg-[#F4F5F7]/60 transition-colors">
-            <div class="flex items-center justify-between mb-6">
-              <span class="font-mono text-sm font-semibold text-[#5A6575]">04</span>
-              <svg class="w-7 h-7 text-[#12161C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <rect x="5" y="3" width="14" height="18" />
-                <circle cx="12" cy="10" r="2.5" />
-                <path d="M9 17h6" />
-              </svg>
-            </div>
-            <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-3">
-              СКУД и домофония
-            </h3>
-            <p class="text-sm text-[#5A6575] leading-relaxed">
-              Многоабонентские IP-домофоны в новостройках, электромагнитные и электромеханические замки, турникеты, системы учёта рабочего времени и автоматизация шлагбаумов.
-            </p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:14px;font-size:15px;">Навигация</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--text-secondary);">
+            <a href="#services">Услуги</a>
+            <a href="#gallery">Выполненные работы</a>
+            <a href="#quiz">Калькулятор</a>
+            <a href="#process">Этапы работы</a>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- ==================== 5. INTERACTIVE MULTI-STEP CALCULATOR ==================== -->
-    <section id="calculator" class="py-16 lg:py-24 bg-[#F4F5F7] border-b border-[#DCE1E7]">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-8 lg:mb-10">
-          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#D44D1B] mb-2">КАЛЬКУЛЯТОР ОБЪЕКТА</div>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#12161C]">
-            Предварительный расчёт сметы
-          </h2>
-          <p class="text-sm text-[#5A6575] mt-2">
-            Ответьте на 4 вопроса — инженер подготовит предварительный расчёт стоимости оборудования и монтажа.
-          </p>
-        </div>
-
-        <div class="bg-white border border-[#DCE1E7] rounded-sm overflow-hidden">
-          <!-- Progress Bar Header -->
-          <div class="bg-[#12161C] text-white px-6 py-4 flex items-center justify-between">
-            <div class="font-mono text-xs uppercase tracking-wider text-[#B4BCC8]">
-              ШАГ <span id="calcStepNum" class="text-white font-semibold">01</span> / 04
-            </div>
-            <div class="w-40 sm:w-56 h-1.5 bg-[#262E3B] rounded-sm overflow-hidden">
-              <div id="calcProgressBar" class="h-full bg-[#D44D1B] transition-all duration-300" style="width: 25%"></div>
-            </div>
-          </div>
-
-          <div class="p-6 sm:p-8 lg:p-10">
-            <!-- STEP 1: Object Type -->
-            <div id="calcStep1" class="calc-step">
-              <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-5">1. Выберите тип объекта</h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label class="calc-option-card cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
-                  <input type="radio" name="objType" value="Новостройка / МКД" class="mt-1 accent-[#D44D1B]" checked />
-                  <div>
-                    <div class="font-bold text-sm text-[#12161C]">Новостройка / МКД</div>
-                    <div class="text-xs text-[#5A6575] mt-0.5">Жилые комплексы, подъезды, МОП, паркинги</div>
-                  </div>
-                </label>
-                <label class="calc-option-card cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
-                  <input type="radio" name="objType" value="Склад / Производство" class="mt-1 accent-[#D44D1B]" />
-                  <div>
-                    <div class="font-bold text-sm text-[#12161C]">Склад / Производство</div>
-                    <div class="text-xs text-[#5A6575] mt-0.5">Ангарные помещения, КПП, зоны погрузки</div>
-                  </div>
-                </label>
-                <label class="calc-option-card cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
-                  <input type="radio" name="objType" value="Офис / Торговая точка" class="mt-1 accent-[#D44D1B]" />
-                  <div>
-                    <div class="font-bold text-sm text-[#12161C]">Офис / Торговая точка</div>
-                    <div class="text-xs text-[#5A6575] mt-0.5">Магазины, ПВЗ, бизнес-центры, клиники</div>
-                  </div>
-                </label>
-                <label class="calc-option-card cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
-                  <input type="radio" name="objType" value="Частный дом / Коттедж" class="mt-1 accent-[#D44D1B]" />
-                  <div>
-                    <div class="font-bold text-sm text-[#12161C]">Частный дом / Коттедж</div>
-                    <div class="text-xs text-[#5A6575] mt-0.5">Периметр участка, видеонаблюдение, домофон</div>
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            <!-- STEP 2: Systems Needed -->
-            <div id="calcStep2" class="calc-step hidden">
-              <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-2">2. Какие системы необходимо смонтировать?</h3>
-              <p class="text-xs text-[#5A6575] mb-5">Можно выбрать один или несколько вариантов.</p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label class="cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
-                  <input type="checkbox" name="systems" value="Пожарная сигнализация (АПС/СОУЭ)" class="mt-1 accent-[#D44D1B]" checked />
-                  <div>
-                    <div class="font-bold text-sm text-[#12161C]">Пожарная сигнализация (АПС/СОУЭ)</div>
-                    <div class="text-xs text-[#5A6575] mt-0.5">Датчики, оповещение, сдача МЧС</div>
-                  </div>
-                </label>
-                <label class="cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
-                  <input type="checkbox" name="systems" value="Видеонаблюдение" class="mt-1 accent-[#D44D1B]" checked />
-                  <div>
-                    <div class="font-bold text-sm text-[#12161C]">Видеонаблюдение</div>
-                    <div class="text-xs text-[#5A6575] mt-0.5">IP/AHD камеры, архив, доступ с телефона</div>
-                  </div>
-                </label>
-                <label class="cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
-                  <input type="checkbox" name="systems" value="Слаботочные сети (СКС)" class="mt-1 accent-[#D44D1B]" />
-                  <div>
-                    <div class="font-bold text-sm text-[#12161C]">Слаботочные сети (СКС)</div>
-                    <div class="text-xs text-[#5A6575] mt-0.5">Кабельные трассы, серверные шкафы, Wi-Fi</div>
-                  </div>
-                </label>
-                <label class="cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
-                  <input type="checkbox" name="systems" value="СКУД и домофония" class="mt-1 accent-[#D44D1B]" />
-                  <div>
-                    <div class="font-bold text-sm text-[#12161C]">СКУД и домофония</div>
-                    <div class="text-xs text-[#5A6575] mt-0.5">IP-домофоны, замки, турникеты, КПП</div>
-                  </div>
-                </label>
-              </div>
-              <p id="step2Error" class="hidden text-xs font-semibold text-[#D44D1B] mt-3">Выберите хотя бы одну систему для продолжения.</p>
-            </div>
-
-            <!-- STEP 3: Stage & Area -->
-            <div id="calcStep3" class="calc-step hidden">
-              <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-5">3. Параметры объекта</h3>
-
-              <div class="mb-7">
-                <div class="text-xs font-mono uppercase tracking-wider text-[#5A6575] mb-3">Стадия готовности объекта</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <label class="cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
-                    <input type="radio" name="objStage" value="Идёт стройка / черновые работы" class="mt-1 accent-[#D44D1B]" checked />
-                    <div>
-                      <div class="font-bold text-sm text-[#12161C]">Идёт стройка / черновые работы</div>
-                      <div class="text-xs text-[#5A6575] mt-0.5">Прокладка кабеля в лотках, штробах, стояках</div>
-                    </div>
-                  </label>
-                  <label class="cursor-pointer border border-[#DCE1E7] p-4 rounded-sm flex items-start gap-3 hover:border-[#12161C] transition-colors">
-                    <input type="radio" name="objStage" value="Готовое помещение с ремонтом" class="mt-1 accent-[#D44D1B]" />
-                    <div>
-                      <div class="font-bold text-sm text-[#12161C]">Готовое помещение с ремонтом</div>
-                      <div class="text-xs text-[#5A6575] mt-0.5">Аккуратный монтаж без пыли и повреждения отделки</div>
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-xs font-mono uppercase tracking-wider text-[#5A6575]">Ориентировочная площадь объекта</span>
-                  <span id="areaReadout" class="font-mono text-base font-bold text-[#12161C]">1 200 м²</span>
-                </div>
-                <input
-                  id="areaSlider"
-                  type="range"
-                  min="50"
-                  max="10000"
-                  step="50"
-                  value="1200"
-                  class="eng-slider"
-                />
-                <div class="flex justify-between font-mono text-[11px] text-[#5A6575] mt-2">
-                  <span>50 м²</span>
-                  <span>2 500 м²</span>
-                  <span>5 000 м²</span>
-                  <span>10 000+ м²</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- STEP 4: Summary & Contact -->
-            <div id="calcStep4" class="calc-step hidden">
-              <h3 class="text-lg sm:text-xl font-bold text-[#12161C] mb-5">4. Сводка и контакты для получения сметы</h3>
-
-              <!-- Summary Box -->
-              <div class="bg-[#F4F5F7] border border-[#DCE1E7] p-4 sm:p-5 rounded-sm mb-6">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                  <div>
-                    <span class="text-xs font-mono text-[#5A6575] block">ОБЪЕКТ</span>
-                    <span id="sumType" class="font-bold text-[#12161C]"></span>
-                  </div>
-                  <div>
-                    <span class="text-xs font-mono text-[#5A6575] block">ПЛОЩАДЬ И СТАДИЯ</span>
-                    <span id="sumAreaStage" class="font-bold text-[#12161C]"></span>
-                  </div>
-                  <div class="sm:col-span-2">
-                    <span class="text-xs font-mono text-[#5A6575] block">ВЫБРАННЫЕ СИСТЕМЫ</span>
-                    <span id="sumSystems" class="font-semibold text-[#1A2029]"></span>
-                  </div>
-                  <div class="sm:col-span-2 pt-3 mt-1 border-t border-[#DCE1E7] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <span class="text-xs font-mono text-[#5A6575] block">ОРИЕНТИРОВОЧНЫЙ СРОК МОНТАЖА</span>
-                      <span id="sumTimeline" class="font-mono font-bold text-[#D44D1B]"></span>
-                    </div>
-                    <div class="text-xs text-[#5A6575]">Точная смета — после осмотра или анализа проекта</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Contact Inputs -->
-              <form id="calcForm" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="calcName" class="block text-xs font-mono uppercase text-[#5A6575] mb-1.5">Ваше имя *</label>
-                    <input
-                      id="calcName"
-                      type="text"
-                      required
-                      placeholder="Алексей"
-                      class="w-full px-3.5 py-3 border border-[#DCE1E7] rounded-sm text-sm text-[#12161C] focus:outline-none focus:border-[#12161C]"
-                    />
-                  </div>
-                  <div>
-                    <label for="calcContact" class="block text-xs font-mono uppercase text-[#5A6575] mb-1.5">Телефон или Telegram *</label>
-                    <input
-                      id="calcContact"
-                      type="text"
-                      required
-                      placeholder="+7 (999) 000-00-00 или @username"
-                      class="w-full px-3.5 py-3 border border-[#DCE1E7] rounded-sm text-sm text-[#12161C] focus:outline-none focus:border-[#12161C]"
-                    />
-                  </div>
-                </div>
-                <button
-                  type="submit"
-                  class="w-full sm:w-auto px-8 py-3.5 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm font-semibold rounded-sm transition-colors cursor-pointer"
-                >
-                  Получить расчёт сметы
-                </button>
-              </form>
-            </div>
-
-            <!-- STEP SUCCESS -->
-            <div id="calcSuccess" class="hidden py-6 text-left">
-              <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#D44D1B] mb-3">
-                <span class="w-2 h-2 bg-[#D44D1B]"></span>
-                <span>ЗАЯВКА ПРИНЯТА В РАБОТУ</span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-[#12161C] mb-2">Параметры объекта переданы инженеру</h3>
-              <p class="text-sm text-[#5A6575] max-w-xl leading-relaxed mb-6">
-                Уведомление с вашими параметрами мгновенно отправлено ответственному инженеру в Telegram. Мы свяжемся с вами в ближайшее рабочее время, уточним детали и подготовим предварительную смету.
-              </p>
-              <button
-                type="button"
-                onclick="resetCalculator()"
-                class="px-5 py-2.5 border border-[#DCE1E7] hover:border-[#12161C] text-xs font-mono uppercase font-semibold text-[#12161C] rounded-sm transition-colors cursor-pointer"
-              >
-                Выполнить новый расчёт
-              </button>
-            </div>
-
-            <!-- Navigation Footer (Steps 1-4) -->
-            <div id="calcNavFooter" class="mt-8 pt-6 border-t border-[#DCE1E7] flex items-center justify-between">
-              <button
-                id="calcPrevBtn"
-                type="button"
-                onclick="changeCalcStep(-1)"
-                class="invisible px-5 py-2.5 border border-[#DCE1E7] hover:border-[#12161C] text-sm font-semibold text-[#12161C] rounded-sm transition-colors cursor-pointer"
-              >
-                Назад
-              </button>
-              <button
-                id="calcNextBtn"
-                type="button"
-                onclick="changeCalcStep(1)"
-                class="px-6 py-2.5 bg-[#12161C] hover:bg-[#D44D1B] text-white text-sm font-semibold rounded-sm transition-colors cursor-pointer"
-              >
-                Далее
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 6. PORTFOLIO / PROJECTS ==================== -->
-    <section id="projects" class="py-16 lg:py-24 bg-white border-b border-[#DCE1E7]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
-          <div>
-            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#D44D1B] mb-2">ПОРТФОЛИО</div>
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#12161C]">
-              Выполненные и текущие объекты
-            </h2>
-          </div>
-
-          <!-- Filter Tabs -->
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Фильтр объектов">
-            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 text-xs font-mono uppercase font-semibold border border-[#12161C] bg-[#12161C] text-white rounded-sm transition-colors cursor-pointer">
-              Все объекты
-            </button>
-            <button type="button" data-filter="newbuild" class="filter-btn px-4 py-2 text-xs font-mono uppercase font-semibold border border-[#DCE1E7] bg-white text-[#1A2029] hover:border-[#12161C] rounded-sm transition-colors cursor-pointer">
-              Новостройки
-            </button>
-            <button type="button" data-filter="commercial" class="filter-btn px-4 py-2 text-xs font-mono uppercase font-semibold border border-[#DCE1E7] bg-white text-[#1A2029] hover:border-[#12161C] rounded-sm transition-colors cursor-pointer">
-              Коммерция
-            </button>
-            <button type="button" data-filter="small" class="filter-btn px-4 py-2 text-xs font-mono uppercase font-semibold border border-[#DCE1E7] bg-white text-[#1A2029] hover:border-[#12161C] rounded-sm transition-colors cursor-pointer">
-              Малые объекты
-            </button>
-          </div>
-        </div>
-
-        <!-- Project Cards Grid -->
-        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          <!-- Project 1: Новостройки -->
-          <article data-category="newbuild" class="project-card border border-[#DCE1E7] rounded-sm overflow-hidden flex flex-col bg-white">
-            <!-- Architectural Schematic Header -->
-            <div class="relative h-44 bg-[#12161C] schematic-grid p-5 flex flex-col justify-between border-b border-[#DCE1E7]">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-[#D44D1B] text-white rounded-sm">Новостройки</span>
-                <span class="font-mono text-[11px] text-[#929AA5]">ОБЪЕКТ № 01-МКД</span>
-              </div>
-              <!-- Minimal Technical Diagram -->
-              <svg class="w-full h-16 text-white/25" viewBox="0 0 320 64" fill="none" stroke="currentColor" stroke-width="1">
-                <rect x="10" y="8" width="90" height="48" />
-                <line x1="10" y1="24" x2="100" y2="24" />
-                <line x1="10" y1="40" x2="100" y2="40" />
-                <rect x="120" y="8" width="90" height="48" />
-                <line x1="120" y1="24" x2="210" y2="24" />
-                <line x1="120" y1="40" x2="210" y2="40" />
-                <path d="M55 8V2M165 8V2M55 2H260V32H210" stroke="#D44D1B" stroke-width="1.2" />
-                <circle cx="260" cy="32" r="3" fill="#D44D1B" />
-              </svg>
-              <div class="font-mono text-[11px] text-[#B4BCC8]">АПС · СОУЭ · IP-ДОМОФОНИЯ · ВИДЕО МОП</div>
-            </div>
-            <div class="p-6 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="text-lg font-bold text-[#12161C] mb-2">Жилой комплекс, 2 корпуса (16 этажей)</h3>
-                <p class="text-sm text-[#5A6575] leading-relaxed mb-5">
-                  Прокладка слаботочных стояков, АПС, СОУЭ, IP-домофония, видеонаблюдение в подъездах и лифтах.
-                </p>
-              </div>
-              <div class="pt-4 border-t border-[#DCE1E7] font-mono text-xs font-semibold text-[#12161C]">
-                18 400 м кабеля · В работе / сдача этапами
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2: Коммерция -->
-          <article data-category="commercial" class="project-card border border-[#DCE1E7] rounded-sm overflow-hidden flex flex-col bg-white">
-            <div class="relative h-44 bg-[#1B212B] schematic-grid p-5 flex flex-col justify-between border-b border-[#DCE1E7]">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-white/10 text-white border border-white/20 rounded-sm">Коммерция</span>
-                <span class="font-mono text-[11px] text-[#929AA5]">ОБЪЕКТ № 02-СКЛ</span>
-              </div>
-              <svg class="w-full h-16 text-white/25" viewBox="0 0 320 64" fill="none" stroke="currentColor" stroke-width="1">
-                <rect x="10" y="12" width="220" height="40" />
-                <line x1="65" y1="12" x2="65" y2="52" stroke-dasharray="3 3" />
-                <line x1="120" y1="12" x2="120" y2="52" stroke-dasharray="3 3" />
-                <line x1="175" y1="12" x2="175" y2="52" stroke-dasharray="3 3" />
-                <rect x="255" y="20" width="50" height="24" />
-                <path d="M230 32H255" stroke="#D44D1B" stroke-width="1.2" />
-                <circle cx="10" cy="12" r="3" fill="#D44D1B" />
-                <circle cx="230" cy="12" r="3" fill="#D44D1B" />
-              </svg>
-              <div class="font-mono text-[11px] text-[#B4BCC8]">36 IP-КАМЕР · СКУД КПП · 2 СЕРВЕРНЫХ ШКАФА</div>
-            </div>
-            <div class="p-6 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="text-lg font-bold text-[#12161C] mb-2">Логистический склад, 3 200 м²</h3>
-                <p class="text-sm text-[#5A6575] leading-relaxed mb-5">
-                  36 уличных и внутренних IP-камер, контроль зоны погрузки, СКУД на КПП, сборка 2 серверных шкафов.
-                </p>
-              </div>
-              <div class="pt-4 border-t border-[#DCE1E7] font-mono text-xs font-semibold text-[#12161C]">
-                Срок 14 дней · Сдано в эксплуатацию
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: Коммерция -->
-          <article data-category="commercial" class="project-card border border-[#DCE1E7] rounded-sm overflow-hidden flex flex-col bg-white">
-            <div class="relative h-44 bg-[#1B212B] schematic-grid p-5 flex flex-col justify-between border-b border-[#DCE1E7]">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-white/10 text-white border border-white/20 rounded-sm">Коммерция</span>
-                <span class="font-mono text-[11px] text-[#929AA5]">ОБЪЕКТ № 03-БЦ</span>
-              </div>
-              <svg class="w-full h-16 text-white/25" viewBox="0 0 320 64" fill="none" stroke="currentColor" stroke-width="1">
-                <rect x="20" y="10" width="48" height="44" />
-                <line x1="26" y1="20" x2="62" y2="20" />
-                <line x1="26" y1="28" x2="62" y2="28" />
-                <line x1="26" y1="36" x2="62" y2="36" />
-                <path d="M68 20H140V14H280M68 32H280M68 44H140V50H280" stroke="#D44D1B" stroke-width="1.1" />
-                <circle cx="280" cy="14" r="2.5" fill="currentColor" />
-                <circle cx="280" cy="32" r="2.5" fill="currentColor" />
-                <circle cx="280" cy="50" r="2.5" fill="currentColor" />
-              </svg>
-              <div class="font-mono text-[11px] text-[#B4BCC8]">СКС 120 ПОРТОВ · СЕРВЕРНАЯ · СКУД ПО КАРТАМ</div>
-            </div>
-            <div class="p-6 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="text-lg font-bold text-[#12161C] mb-2">Офисный центр, 1 400 м²</h3>
-                <p class="text-sm text-[#5A6575] leading-relaxed mb-5">
-                  СКС на 120 рабочих мест, серверная стойка с полной маркировкой, контроль доступа по картам.
-                </p>
-              </div>
-              <div class="pt-4 border-t border-[#DCE1E7] font-mono text-xs font-semibold text-[#12161C]">
-                Срок 9 дней · Гарантия 36 мес.
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 4: Малые объекты -->
-          <article data-category="small" class="project-card border border-[#DCE1E7] rounded-sm overflow-hidden flex flex-col bg-white">
-            <div class="relative h-44 bg-[#12161C] schematic-grid p-5 flex flex-col justify-between border-b border-[#DCE1E7]">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-white/10 text-white border border-white/20 rounded-sm">Малые объекты</span>
-                <span class="font-mono text-[11px] text-[#929AA5]">ОБЪЕКТ № 04-ТТ</span>
-              </div>
-              <svg class="w-full h-16 text-white/25" viewBox="0 0 320 64" fill="none" stroke="currentColor" stroke-width="1">
-                <rect x="60" y="14" width="160" height="36" />
-                <circle cx="60" cy="14" r="3" fill="#D44D1B" />
-                <circle cx="220" cy="14" r="3" fill="#D44D1B" />
-                <circle cx="60" cy="50" r="3" fill="#D44D1B" />
-                <circle cx="220" cy="50" r="3" fill="#D44D1B" />
-                <path d="M140 32H275" stroke="#D44D1B" stroke-width="1.2" stroke-dasharray="4 3" />
-                <rect x="275" y="22" width="22" height="20" />
-              </svg>
-              <div class="font-mono text-[11px] text-[#B4BCC8]">8 IP-КАМЕР · NVR 30 ДНЕЙ · ПОЖАРНЫЕ ДАТЧИКИ</div>
-            </div>
-            <div class="p-6 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="text-lg font-bold text-[#12161C] mb-2">Торговый павильон и прилегающая территория</h3>
-                <p class="text-sm text-[#5A6575] leading-relaxed mb-5">
-                  8 IP-камер с ночной съёмкой, регистратор с архивом 30 дней, просмотр с телефона, пожарные датчики.
-                </p>
-              </div>
-              <div class="pt-4 border-t border-[#DCE1E7] font-mono text-xs font-semibold text-[#12161C]">
-                Срок 2 дня · Под ключ
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 7. WORK PROCESS ==================== -->
-    <section class="py-16 lg:py-24 bg-[#F4F5F7] border-b border-[#DCE1E7]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-10 lg:mb-14">
-          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#D44D1B] mb-2">ЭТАПЫ РЕАЛИЗАЦИИ</div>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#12161C]">
-            Порядок работы
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-[#DCE1E7] bg-white">
-          <div class="p-6 border-r border-b border-[#DCE1E7]">
-            <div class="font-mono text-sm font-bold text-[#D44D1B] mb-3">01</div>
-            <h3 class="text-sm font-bold text-[#12161C] mb-2">Заявка и осмотр объекта</h3>
-            <p class="text-xs text-[#5A6575] leading-relaxed">Выезд инженера, изучение чертежей или обследование помещения.</p>
-          </div>
-          <div class="p-6 border-r border-b border-[#DCE1E7]">
-            <div class="font-mono text-sm font-bold text-[#D44D1B] mb-3">02</div>
-            <h3 class="text-sm font-bold text-[#12161C] mb-2">Подготовка сметы и ТЗ</h3>
-            <p class="text-xs text-[#5A6575] leading-relaxed">Подбор оборудования, спецификация и фиксация стоимости работ.</p>
-          </div>
-          <div class="p-6 border-r border-b border-[#DCE1E7]">
-            <div class="font-mono text-sm font-bold text-[#D44D1B] mb-3">03</div>
-            <h3 class="text-sm font-bold text-[#12161C] mb-2">Договор и поставка</h3>
-            <p class="text-xs text-[#5A6575] leading-relaxed">Подписание договора, поставка сертифицированного оборудования на объект.</p>
-          </div>
-          <div class="p-6 border-r border-b border-[#DCE1E7]">
-            <div class="font-mono text-sm font-bold text-[#D44D1B] mb-3">04</div>
-            <h3 class="text-sm font-bold text-[#12161C] mb-2">Монтаж и пусконаладка</h3>
-            <p class="text-xs text-[#5A6575] leading-relaxed">Прокладка трасс, установка устройств, настройка и тестирование систем.</p>
-          </div>
-          <div class="p-6 border-r border-b border-[#DCE1E7]">
-            <div class="font-mono text-sm font-bold text-[#D44D1B] mb-3">05</div>
-            <h3 class="text-sm font-bold text-[#12161C] mb-2">Сдача, ИД и поддержка</h3>
-            <p class="text-xs text-[#5A6575] leading-relaxed">Передача исполнительной документации, обучение и гарантийное сопровождение.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== 8. CONTACTS & FOOTER ==================== -->
-  <footer id="contacts" class="bg-[#12161C] text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
-        <!-- Left: Direct Contacts -->
-        <div class="lg:col-span-5 flex flex-col justify-between">
-          <div>
-            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#D44D1B] mb-2">КОНТАКТЫ</div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-6">
-              Свяжитесь с инженерным отделом
-            </h2>
-
-            <div class="space-y-4 text-sm">
-              <div class="pb-4 border-b border-[#262E3B]">
-                <div class="font-mono text-[11px] text-[#929AA5] uppercase mb-1">Телефон</div>
-                <a href="tel:+79990000000" class="font-mono text-lg font-bold text-white hover:text-[#D44D1B] transition-colors">
-                  +7 (999) 000-00-00
-                </a>
-              </div>
-
-              <div class="pb-4 border-b border-[#262E3B] flex flex-wrap gap-6">
-                <div>
-                  <div class="font-mono text-[11px] text-[#929AA5] uppercase mb-1">Мессенджеры</div>
-                  <div class="flex items-center gap-4 font-semibold">
-                    <a href="https://t.me/inzhsistem_admin_bot" target="_blank" rel="noopener" class="tg-direct-link text-white hover:text-[#D44D1B] transition-colors">Написать в Telegram</a>
-                    <span class="text-[#262E3B]">|</span>
-                    <a href="#contacts" class="text-white hover:text-[#D44D1B] transition-colors">WhatsApp</a>
-                  </div>
-                </div>
-                <div>
-                  <div class="font-mono text-[11px] text-[#929AA5] uppercase mb-1">Электронная почта</div>
-                  <a href="mailto:info@inzhsistem-demo.ru" class="font-mono text-white hover:text-[#D44D1B] transition-colors">
-                    info@inzhsistem-demo.ru
-                  </a>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                <div>
-                  <div class="font-mono text-[11px] text-[#929AA5] uppercase mb-1">График работы</div>
-                  <div class="text-[#DCE1E7]">Пн–Сб: 08:00–20:00</div>
-                </div>
-                <div>
-                  <div class="font-mono text-[11px] text-[#929AA5] uppercase mb-1">География</div>
-                  <div class="text-[#DCE1E7]">Работаем по городу и области</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Inline Contact Form -->
-        <div class="lg:col-span-7">
-          <div class="bg-[#1B212B] border border-[#262E3B] p-6 sm:p-8 rounded-sm">
-            <h3 class="text-lg font-bold text-white mb-1">Оставить заявку на выезд инженера</h3>
-            <p class="text-xs text-[#929AA5] mb-6">Перезвоним или напишем в Telegram, согласуем удобное время осмотра объекта.</p>
-
-            <form id="footerForm" class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="fName" class="block font-mono text-[11px] uppercase text-[#929AA5] mb-1.5">Имя *</label>
-                  <input
-                    id="fName"
-                    type="text"
-                    required
-                    placeholder="Ваше имя"
-                    class="w-full px-3.5 py-3 bg-[#12161C] border border-[#262E3B] rounded-sm text-sm text-white placeholder-[#5A6575] focus:outline-none focus:border-[#D44D1B]"
-                  />
-                </div>
-                <div>
-                  <label for="fPhone" class="block font-mono text-[11px] uppercase text-[#929AA5] mb-1.5">Телефон или Telegram *</label>
-                  <input
-                    id="fPhone"
-                    type="text"
-                    required
-                    placeholder="+7 (999) 000-00-00"
-                    class="w-full px-3.5 py-3 bg-[#12161C] border border-[#262E3B] rounded-sm text-sm text-white placeholder-[#5A6575] focus:outline-none focus:border-[#D44D1B]"
-                  />
-                </div>
-              </div>
-              <div>
-                <label for="fComment" class="block font-mono text-[11px] uppercase text-[#929AA5] mb-1.5">Кратко об объекте (необязательно)</label>
-                <textarea
-                  id="fComment"
-                  rows="3"
-                  placeholder="Например: новостройка 2 секции, нужна прокладка АПС и домофонии / склад 800 м², видеонаблюдение"
-                  class="w-full px-3.5 py-3 bg-[#12161C] border border-[#262E3B] rounded-sm text-sm text-white placeholder-[#5A6575] focus:outline-none focus:border-[#D44D1B]"
-                ></textarea>
-              </div>
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-                <button
-                  type="submit"
-                  class="px-7 py-3.5 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm font-semibold rounded-sm transition-colors cursor-pointer"
-                >
-                  Отправить заявку
-                </button>
-                <span class="text-[11px] text-[#929AA5]">
-                  Нажимая кнопку, вы соглашаетесь с
-                  <button type="button" onclick="openPrivacyModal()" class="underline hover:text-white cursor-pointer">политикой обработки данных</button>.
-                </span>
-              </div>
-            </form>
-
-            <div id="footerFormSuccess" class="hidden py-4">
-              <div class="font-mono text-xs uppercase text-[#D44D1B] mb-2">ЗАЯВКА ОТПРАВЛЕНА</div>
-              <div class="text-base font-bold text-white mb-1">Спасибо! Инженер получил ваш запрос.</div>
-              <p class="text-xs text-[#929AA5]">Мы свяжемся с вами в ближайшее время по указанному контакту.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom Legal Bar -->
-      <div class="mt-14 pt-6 border-t border-[#262E3B] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[#929AA5]">
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <span>© 2026 ИНЖСИСТЕМ. Все права защищены.</span>
-          <button type="button" onclick="openPrivacyModal()" class="hover:text-white underline transition-colors cursor-pointer">
-            Политика конфиденциальности (152-ФЗ)
-          </button>
-        </div>
-        <div class="font-mono text-[11px] text-[#6E7785]">
-          Демо-презентация: название компании, контакты и реквизиты адаптируются под заказчика.
-        </div>
+      <div class="footer-bottom">
+        <span>© 2026 ИНЖСИСТЕМ. Все права защищены.</span>
+        <span>Слаботочные системы • Видеонаблюдение • АПС • СКУД</span>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== 9. CALLBACK MODAL ==================== -->
-  <div id="callbackModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#12161C]/75 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="callbackModalTitle">
-    <div class="relative w-full max-w-md bg-white border border-[#DCE1E7] rounded-sm shadow-2xl overflow-hidden">
-      <div class="bg-[#12161C] text-white px-6 py-4 flex items-center justify-between">
-        <div>
-          <div class="font-mono text-[10px] uppercase tracking-wider text-[#D44D1B]">ИНЖЕНЕРНЫЙ ОТДЕЛ</div>
-          <h3 id="callbackModalTitle" class="text-base font-bold">Вызвать инженера / обсудить объект</h3>
-        </div>
-        <button type="button" onclick="closeCallbackModal()" aria-label="Закрыть" class="p-1.5 text-[#929AA5] hover:text-white cursor-pointer">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-      </div>
+  <!-- Chat Widget -->
+  <button id="chat-btn" type="button">
+    <span class="chat-dot"></span>
+    Чат с инженером
+  </button>
 
-      <div class="p-6">
-        <form id="modalForm" class="space-y-4">
-          <input type="hidden" id="modalSource" value="" />
-          <div>
-            <label for="mName" class="block font-mono text-[11px] uppercase text-[#5A6575] mb-1.5">Ваше имя *</label>
-            <input id="mName" type="text" required placeholder="Сергей" class="w-full px-3.5 py-2.5 border border-[#DCE1E7] rounded-sm text-sm text-[#12161C] focus:outline-none focus:border-[#12161C]" />
-          </div>
-          <div>
-            <label for="mContact" class="block font-mono text-[11px] uppercase text-[#5A6575] mb-1.5">Телефон или Telegram *</label>
-            <input id="mContact" type="text" required placeholder="+7 (999) 000-00-00" class="w-full px-3.5 py-2.5 border border-[#DCE1E7] rounded-sm text-sm text-[#12161C] focus:outline-none focus:border-[#12161C]" />
-          </div>
-          <div>
-            <label for="mDesc" class="block font-mono text-[11px] uppercase text-[#5A6575] mb-1.5">Краткое описание объекта</label>
-            <textarea id="mDesc" rows="3" placeholder="Тип объекта, адрес или какие системы требуются" class="w-full px-3.5 py-2.5 border border-[#DCE1E7] rounded-sm text-sm text-[#12161C] focus:outline-none focus:border-[#12161C]"></textarea>
-          </div>
-          <button type="submit" class="w-full py-3 bg-[#D44D1B] hover:bg-[#B83E12] text-white text-sm font-semibold rounded-sm transition-colors cursor-pointer">
-            Отправить запрос инженеру
-          </button>
-          <a href="https://t.me/inzhsistem_admin_bot" target="_blank" rel="noopener" class="tg-direct-link block w-full text-center py-2.5 border border-[#262E3B] hover:border-[#D44D1B] text-[#12161C] text-xs font-semibold rounded-sm transition-colors">Написать в Telegram</a>
-        </form>
-
-        <div id="modalSuccess" class="hidden py-4">
-          <div class="font-mono text-xs uppercase text-[#D44D1B] mb-2">ЗАПРОС ПРИНЯТ</div>
-          <h4 class="text-lg font-bold text-[#12161C] mb-1.5">Инженер свяжется с вами</h4>
-          <p class="text-sm text-[#5A6575] mb-5">Заявка направлена в рабочий Telegram-бот. В рабочее время отвечаем в течение 15–30 минут.</p>
-          <button type="button" onclick="closeCallbackModal()" class="px-5 py-2.5 bg-[#12161C] text-white text-xs font-mono uppercase rounded-sm cursor-pointer">
-            Закрыть
-          </button>
-        </div>
+  <div id="chat-box">
+    <div id="chat-head">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:8px;height:8px;border-radius:50%;background:#22C55E;"></span>
+        <span>Инженер онлайн</span>
       </div>
+      <span id="chat-close" style="cursor:pointer;opacity:0.7;font-size:16px;">✕</span>
     </div>
+    <div id="chat-msgs">
+      <div class="c-msg c-admin">Здравствуйте! Подскажите тип объекта и какие системы нужны — ответим в течение 5 минут.</div>
+    </div>
+    <form id="chat-form">
+      <input id="chat-input" type="text" placeholder="Ваш вопрос..." autocomplete="off" required />
+      <button id="chat-send" type="submit">→</button>
+    </form>
+    <a href="https://t.me/inzhsistem_admin_bot" target="_blank" rel="noopener" class="tg-direct-link" style="display:block;text-align:center;padding:9px;background:#0F172A;border-top:1px solid rgba(255,255,255,0.08);color:#F97316;font-size:12px;font-weight:600;">
+      Продолжить в Telegram →
+    </a>
   </div>
 
-  <!-- ==================== PRIVACY POLICY MODAL (152-ФЗ) ==================== -->
-  <div id="privacyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#12161C]/75 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
-    <div class="relative w-full max-w-2xl max-h-[85vh] bg-white border border-[#DCE1E7] rounded-sm shadow-2xl flex flex-col overflow-hidden">
-      <div class="bg-[#12161C] text-white px-6 py-4 flex items-center justify-between shrink-0">
-        <h3 id="privacyModalTitle" class="text-base font-bold">Политика конфиденциальности (152-ФЗ)</h3>
-        <button type="button" onclick="closePrivacyModal()" aria-label="Закрыть" class="p-1.5 text-[#929AA5] hover:text-white cursor-pointer">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-      </div>
-      <div class="p-6 overflow-y-auto text-sm text-[#5A6575] space-y-3 leading-relaxed">
-        <p><strong class="text-[#12161C]">1. Общие положения.</strong> Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
-        <p><strong class="text-[#12161C]">2. Состав данных.</strong> При заполнении форм обратной связи и калькулятора сметы пользователь добровольно передаёт имя, номер телефона или никнейм в мессенджере, а также сведения об объекте.</p>
-        <p><strong class="text-[#12161C]">3. Цель обработки.</strong> Данные используются исключительно для связи с пользователем, подготовки предварительной сметы, согласования выезда инженера и заключения договора на выполнение монтажных работ.</p>
-        <p><strong class="text-[#12161C]">4. Хранение и защита.</strong> Оператор не передаёт персональные данные третьим лицам, за исключением случаев, предусмотренных законодательством РФ. Пользователь может в любой момент отозвать согласие на обработку данных, направив запрос на электронную почту компании.</p>
-      </div>
-      <div class="px-6 py-3 bg-[#F4F5F7] border-t border-[#DCE1E7] flex justify-end shrink-0">
-        <button type="button" onclick="closePrivacyModal()" class="px-5 py-2 bg-[#12161C] text-white text-xs font-mono uppercase rounded-sm cursor-pointer">
-          Понятно
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // ---------- Mobile Menu ----------
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    const menuIconOpen = document.getElementById('menuIconOpen');
-    const menuIconClose = document.getElementById('menuIconClose');
+    const API_URL = "https://inzhsistem-bot.farruh270707.workers.dev";
 
-    function toggleMobileMenu(forceClose = false) {
-      const isHidden = mobileMenu.classList.contains('hidden');
-      if (forceClose || !isHidden) {
-        mobileMenu.classList.add('hidden');
-        menuIconOpen.classList.remove('hidden');
-        menuIconClose.classList.add('hidden');
-      } else {
-        mobileMenu.classList.remove('hidden');
-        menuIconOpen.classList.add('hidden');
-        menuIconClose.classList.remove('hidden');
-      }
-    }
+    // Mobile Menu
+    const burgerBtn = document.getElementById("burger-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    burgerBtn.onclick = () => mobileMenu.classList.toggle("open");
+    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.remove("open")));
 
-    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
-    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => toggleMobileMenu(true));
+    // Dynamic Config
+    window.SITE_CONFIG = {};
+    fetch(`${API_URL}/api/config`)
+      .then(r => r.json())
+      .then(cfg => {
+        window.SITE_CONFIG = cfg;
+        if (cfg.phone) {
+          document.querySelectorAll('a[href^="tel:"]').forEach(el => {
+            el.href = `tel:${cfg.phone.replace(/[^+\d]/g, '')}`;
+            el.textContent = cfg.phone;
+          });
+        }
+      })
+      .catch(() => {});
+
+    // Telegram direct links
+    const sessionId = localStorage.getItem("inzh_chat_id") || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+    localStorage.setItem("inzh_chat_id", sessionId);
+    const tgCode = localStorage.getItem("inzh_tg_code") || Math.random().toString(36).slice(2, 8);
+    localStorage.setItem("inzh_tg_code", tgCode);
+    document.querySelectorAll(".tg-direct-link").forEach(el => {
+      el.href = "https://t.me/inzhsistem_admin_bot?start=tg_" + tgCode;
     });
 
-    // ---------- Multi-Step Estimate Calculator ----------
-    let currentCalcStep = 1;
-    const totalCalcSteps = 4;
+    // Scroll Reveal & Counters
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
 
-    const areaSlider = document.getElementById('areaSlider');
-    const areaReadout = document.getElementById('areaReadout');
-
-    function formatArea(val) {
-      const num = parseInt(val, 10);
-      const formatted = num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-      return num >= 10000 ? '10 000+ м²' : `${formatted} м²`;
-    }
-
-    areaSlider.addEventListener('input', (e) => {
-      areaReadout.textContent = formatArea(e.target.value);
+    document.querySelectorAll("[data-count]").forEach(el => {
+      const target = Number(el.dataset.count);
+      const suffix = el.dataset.suffix || "";
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target / 35));
+      const timer = setInterval(() => {
+        cur = Math.min(target, cur + step);
+        el.textContent = cur + suffix;
+        if (cur >= target) clearInterval(timer);
+      }, 28);
     });
 
-    function updateCalculatorUI() {
-      for (let i = 1; i <= totalCalcSteps; i++) {
-        const el = document.getElementById(`calcStep${i}`);
-        if (i === currentCalcStep) {
-          el.classList.remove('hidden');
-        } else {
-          el.classList.add('hidden');
+    // Gallery + Lightbox
+    const galleryContainer = document.getElementById("gallery-container");
+    const galleryFilters = document.getElementById("gallery-filters");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbCat = document.getElementById("lightbox-cat");
+    const lbCap = document.getElementById("lightbox-cap");
+    let allGalleryItems = [];
+
+    function renderGallery(category = "all") {
+      const items = category === "all"
+        ? allGalleryItems
+        : allGalleryItems.filter(i => (i.category || "Объекты") === category);
+
+      if (!items.length) {
+        galleryContainer.style.display = "block";
+        galleryContainer.innerHTML = `
+          <div class="gallery-empty">
+            <div style="font-size:18px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">Фотоотчёты скоро появятся</div>
+            <p style="font-size:14px;">Инженеры уже добавляют свежие объекты в галерею. Вы можете запросить примеры работ по вашей задаче в чате.</p>
+          </div>`;
+        return;
+      }
+
+      galleryContainer.style.display = "grid";
+      galleryContainer.innerHTML = items.map(item => {
+        const src = `${API_URL}/api/photo/${encodeURIComponent(item.file_id)}`;
+        const cat = (item.category || "Объекты").replace(/</g, "&lt;");
+        const cap = (item.caption || "Выполненный монтаж объекта").replace(/</g, "&lt;");
+        return `
+          <div class="gallery-item" data-src="${src}" data-cat="${cat}" data-cap="${cap}">
+            <div class="gallery-img-wrap">
+              <img src="${src}" alt="${cap}" loading="lazy" />
+            </div>
+            <div class="gallery-meta">
+              <div class="gallery-cat">${cat}</div>
+              <div class="gallery-cap">${cap}</div>
+            </div>
+          </div>`;
+      }).join("");
+
+      galleryContainer.querySelectorAll(".gallery-item").forEach(card => {
+        card.onclick = () => {
+          lbImg.src = card.dataset.src;
+          lbCat.textContent = card.dataset.cat;
+          lbCap.textContent = card.dataset.cap;
+          lightbox.classList.add("open");
+        };
+      });
+    }
+
+    document.getElementById("lightbox-close").onclick = () => lightbox.classList.remove("open");
+    lightbox.onclick = (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); };
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.classList.remove("open"); });
+
+    fetch(`${API_URL}/api/gallery`)
+      .then(r => r.json())
+      .then(data => {
+        allGalleryItems = Array.isArray(data) ? data : (data.items || []);
+        const cats = [...new Set(allGalleryItems.map(i => i.category || "Объекты"))];
+        cats.forEach(c => {
+          const btn = document.createElement("button");
+          btn.className = "filter-pill";
+          btn.dataset.cat = c;
+          btn.textContent = c;
+          galleryFilters.appendChild(btn);
+        });
+        galleryFilters.querySelectorAll(".filter-pill").forEach(btn => {
+          btn.onclick = () => {
+            galleryFilters.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderGallery(btn.dataset.cat);
+          };
+        });
+        renderGallery("all");
+      })
+      .catch(() => renderGallery("all"));
+
+    // 4-Step Quiz
+    const quizState = {
+      objectType: "Склад / Логистика",
+      system: "Видеонаблюдение",
+      scale: "До 300 м² (до 8 точек)"
+    };
+    let currentStep = 1;
+    const steps = document.querySelectorAll(".quiz-step");
+    const stepLabel = document.getElementById("quiz-step-label");
+    const progressFill = document.getElementById("quiz-progress-fill");
+    const quizSummary = document.getElementById("quiz-summary");
+
+    function showQuizStep(step) {
+      currentStep = step;
+      steps.forEach(s => s.classList.toggle("active", s.dataset.step === String(step)));
+      if (step === "done") {
+        stepLabel.textContent = "ГОТОВО";
+        progressFill.style.width = "100%";
+      } else {
+        stepLabel.textContent = `ШАГ ${step} / 4`;
+        progressFill.style.width = `${step * 25}%`;
+        if (step === 4) {
+          quizSummary.textContent = `Выбрано: ${quizState.objectType} • ${quizState.system} • ${quizState.scale}`;
         }
       }
-
-      document.getElementById('calcStepNum').textContent = `0${currentCalcStep}`;
-      document.getElementById('calcProgressBar').style.width = `${(currentCalcStep / totalCalcSteps) * 100}%`;
-
-      const prevBtn = document.getElementById('calcPrevBtn');
-      const nextBtn = document.getElementById('calcNextBtn');
-
-      if (currentCalcStep === 1) {
-        prevBtn.classList.add('invisible');
-      } else {
-        prevBtn.classList.remove('invisible');
-      }
-
-      if (currentCalcStep === totalCalcSteps) {
-        nextBtn.classList.add('hidden');
-        populateSummary();
-      } else {
-        nextBtn.classList.remove('hidden');
-      }
     }
 
-    function populateSummary() {
-      const objType = document.querySelector('input[name="objType"]:checked')?.value || 'Не указано';
-      const systems = Array.from(document.querySelectorAll('input[name="systems"]:checked')).map((el) => el.value);
-      const stage = document.querySelector('input[name="objStage"]:checked')?.value || '';
-      const areaVal = parseInt(areaSlider.value, 10);
+    document.querySelectorAll(".quiz-options").forEach(group => {
+      const field = group.dataset.field;
+      group.querySelectorAll(".quiz-opt").forEach(opt => {
+        opt.onclick = () => {
+          group.querySelectorAll(".quiz-opt").forEach(o => o.classList.remove("selected"));
+          opt.classList.add("selected");
+          quizState[field] = opt.dataset.value;
+        };
+      });
+    });
 
-      document.getElementById('sumType').textContent = objType;
-      document.getElementById('sumAreaStage').textContent = `${formatArea(areaVal)} · ${stage}`;
-      document.getElementById('sumSystems').textContent = systems.join(', ');
+    document.querySelectorAll(".quiz-next").forEach(btn => {
+      btn.onclick = () => showQuizStep(Math.min(4, currentStep + 1));
+    });
+    document.querySelectorAll(".quiz-prev").forEach(btn => {
+      btn.onclick = () => showQuizStep(Math.max(1, currentStep - 1));
+    });
+    document.getElementById("quiz-reset").onclick = () => {
+      document.getElementById("quiz-form").reset();
+      showQuizStep(1);
+    };
 
-      // Realistic timeline estimation based on object scale & systems count
-      let timeline = '1–2 рабочих дня';
-      if (objType.includes('Новостройка') || areaVal >= 4000) {
-        timeline = 'По графику СМР (этапами, от 2 недель)';
-      } else if (areaVal >= 1500 || systems.length >= 3) {
-        timeline = '7–14 рабочих дней';
-      } else if (areaVal >= 400 || systems.length === 2) {
-        timeline = '3–6 рабочих дней';
-      }
-      document.getElementById('sumTimeline').textContent = timeline;
-    }
-
-    function changeCalcStep(delta) {
-      if (delta > 0 && currentCalcStep === 2) {
-        const checked = document.querySelectorAll('input[name="systems"]:checked');
-        const err = document.getElementById('step2Error');
-        if (checked.length === 0) {
-          err.classList.remove('hidden');
-          return;
-        }
-        err.classList.add('hidden');
-      }
-
-      const next = currentCalcStep + delta;
-      if (next >= 1 && next <= totalCalcSteps) {
-        currentCalcStep = next;
-        updateCalculatorUI();
-      }
-    }
-
-    async function submitLead(form, payload, onSuccess) {
-      const btn = form.querySelector('button[type="submit"]');
-      const origText = btn ? btn.textContent : '';
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Отправка...';
-      }
+    document.getElementById("quiz-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById("quiz-submit-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Отправка...";
       try {
-        const res = await fetch('https://inzhsistem-bot.farruh270707.workers.dev/api/lead', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+        await fetch(`${API_URL}/api/quiz`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            objectType: quizState.objectType,
+            system: quizState.system,
+            scale: quizState.scale,
+            name: document.getElementById("quiz-name").value.trim(),
+            phone: document.getElementById("quiz-phone").value.trim()
+          })
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        form.reset();
-        onSuccess();
-      } catch (err) {
-        alert('Не удалось отправить заявку. Попробуйте ещё раз или напишите в чат.');
+        showQuizStep("done");
+      } catch {
+        alert("Не удалось отправить заявку. Пожалуйста, напишите нам в чат или Telegram.");
       } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = origText;
-        }
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Получить расчёт";
+      }
+    };
+
+    // Two-way Chat Widget
+    const chatBtn = document.getElementById("chat-btn");
+    const chatBox = document.getElementById("chat-box");
+    const chatMsgs = document.getElementById("chat-msgs");
+    const chatInput = document.getElementById("chat-input");
+    let pollTimer = null;
+
+    function renderChat(history) {
+      if (!history || !history.length) return;
+      chatMsgs.innerHTML = history.map(m =>
+        `<div class="c-msg ${m.from === 'client' ? 'c-client' : 'c-admin'}">${String(m.text).replace(/</g, '&lt;')}</div>`
+      ).join("");
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+    }
+
+    async function pollChat() {
+      try {
+        const r = await fetch(`${API_URL}/api/chat/poll?sessionId=${encodeURIComponent(sessionId)}`);
+        const d = await r.json();
+        renderChat(d.history);
+      } catch {}
+    }
+
+    function toggleChat(forceOpen) {
+      const isOpen = chatBox.style.display === "flex";
+      const open = typeof forceOpen === "boolean" ? forceOpen : !isOpen;
+      chatBox.style.display = open ? "flex" : "none";
+      if (open) {
+        pollChat();
+        clearInterval(pollTimer);
+        pollTimer = setInterval(pollChat, 2500);
+        chatInput.focus();
+      } else {
+        clearInterval(pollTimer);
       }
     }
 
-    document.getElementById('calcForm').addEventListener('submit', (e) => {
+    chatBtn.onclick = () => toggleChat();
+    document.getElementById("hero-chat-btn").onclick = () => toggleChat(true);
+    document.getElementById("chat-close").onclick = () => toggleChat(false);
+
+    document.getElementById("chat-form").onsubmit = async (e) => {
       e.preventDefault();
-      const objType = document.querySelector('input[name="objType"]:checked')?.value || 'Не указано';
-      const systems = Array.from(document.querySelectorAll('input[name="systems"]:checked')).map((el) => el.value);
-      const stage = document.querySelector('input[name="objStage"]:checked')?.value || '';
-      const areaVal = parseInt(areaSlider.value, 10);
-      const timeline = document.getElementById('sumTimeline').textContent;
-      const cfg = window.SITE_CONFIG || {};
-      const est = [];
-      if (systems.some(s => s.includes('Видео')) && cfg.price_cctv) est.push(`Видео: от ${cfg.price_cctv} ₽/кам.`);
-      if (systems.some(s => s.includes('пожар') || s.includes('АПС')) && cfg.price_fire) est.push(`АПС: ~${(areaVal * cfg.price_fire).toLocaleString('ru-RU')} ₽`);
-      if (systems.some(s => s.includes('СКУД')) && cfg.price_skud) est.push(`СКУД: от ${cfg.price_skud} ₽/точка`);
-      const details = [
-        `Объект: ${objType}`,
-        `Площадь: ${formatArea(areaVal)} (${stage})`,
-        `Системы: ${systems.join(', ') || '—'}`,
-        `Срок: ${timeline}`,
-        est.length ? `Ориентир: ${est.join('; ')}` : ''
-      ].filter(Boolean).join(' | ');
-
-      submitLead(e.target, {
-        source: 'Калькулятор сметы',
-        name: document.getElementById('calcName').value.trim(),
-        phone: document.getElementById('calcContact').value.trim(),
-        details,
-        comment: ''
-      }, () => {
-        document.getElementById('calcStep4').classList.add('hidden');
-        document.getElementById('calcNavFooter').classList.add('hidden');
-        const successEl = document.getElementById('calcSuccess');
-        successEl.querySelector('h3').textContent = 'Заявка принята! Инженер свяжется с вами в ближайшее время';
-        successEl.classList.remove('hidden');
-        document.getElementById('calcProgressBar').style.width = '100%';
-      });
-    });
-
-    function resetCalculator() {
-      currentCalcStep = 1;
-      document.getElementById('calcForm').reset();
-      document.getElementById('calcSuccess').classList.add('hidden');
-      document.getElementById('calcNavFooter').classList.remove('hidden');
-      updateCalculatorUI();
-    }
-
-    // ---------- Portfolio Filter ----------
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
-
-        filterButtons.forEach((b) => {
-          b.classList.remove('bg-[#12161C]', 'text-white', 'border-[#12161C]');
-          b.classList.add('bg-white', 'text-[#1A2029]', 'border-[#DCE1E7]');
+      const text = chatInput.value.trim();
+      if (!text) return;
+      chatInput.value = "";
+      const div = document.createElement("div");
+      div.className = "c-msg c-client";
+      div.textContent = text;
+      chatMsgs.appendChild(div);
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      try {
+        const r = await fetch(`${API_URL}/api/chat/send`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId, text })
         });
-        btn.classList.remove('bg-white', 'text-[#1A2029]', 'border-[#DCE1E7]');
-        btn.classList.add('bg-[#12161C]', 'text-white', 'border-[#12161C]');
-
-        projectCards.forEach((card) => {
-          const cat = card.getAttribute('data-category');
-          if (filter === 'all' || cat === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // ---------- Footer Form ----------
-    document.getElementById('footerForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      submitLead(e.target, {
-        source: 'Форма в подвале',
-        name: document.getElementById('fName').value.trim(),
-        phone: document.getElementById('fPhone').value.trim(),
-        comment: document.getElementById('fComment').value.trim(),
-        details: 'Заявка на выезд инженера'
-      }, () => {
-        document.getElementById('footerForm').classList.add('hidden');
-        const successEl = document.getElementById('footerFormSuccess');
-        successEl.querySelector('.text-base').textContent = 'Заявка принята! Инженер свяжется с вами в ближайшее время.';
-        successEl.classList.remove('hidden');
-      });
-    });
-
-    // ---------- Modals (Callback & Privacy) ----------
-    const callbackModal = document.getElementById('callbackModal');
-    const privacyModal = document.getElementById('privacyModal');
-
-    function openCallbackModal(source = '') {
-      toggleMobileMenu(true);
-      document.getElementById('modalSource').value = source;
-      document.getElementById('modalForm').classList.remove('hidden');
-      document.getElementById('modalSuccess').classList.add('hidden');
-      callbackModal.classList.remove('hidden');
-      callbackModal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeCallbackModal() {
-      callbackModal.classList.add('hidden');
-      callbackModal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    function openPrivacyModal() {
-      privacyModal.classList.remove('hidden');
-      privacyModal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closePrivacyModal() {
-      privacyModal.classList.add('hidden');
-      privacyModal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    document.getElementById('modalForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const source = document.getElementById('modalSource').value.trim() || 'Модальное окно';
-      submitLead(e.target, {
-        source,
-        name: document.getElementById('mName').value.trim(),
-        phone: document.getElementById('mContact').value.trim(),
-        comment: document.getElementById('mDesc').value.trim(),
-        details: source
-      }, () => {
-        document.getElementById('modalForm').classList.add('hidden');
-        const successEl = document.getElementById('modalSuccess');
-        successEl.querySelector('h4').textContent = 'Заявка принята! Инженер свяжется с вами в ближайшее время';
-        successEl.classList.remove('hidden');
-      });
-    });
-
-    // Close modals on backdrop click
-    callbackModal.addEventListener('click', (e) => {
-      if (e.target === callbackModal) closeCallbackModal();
-    });
-    privacyModal.addEventListener('click', (e) => {
-      if (e.target === privacyModal) closePrivacyModal();
-    });
-
-    // Close modals on ESC key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeCallbackModal();
-        closePrivacyModal();
-      }
-    });
+        const d = await r.json();
+        if (d && d.history) renderChat(d.history);
+      } catch {}
+    };
   </script>
-<!-- === ИНТЕГРАЦИЯ С TELEGRAM-БОТОМ И ОНЛАЙН-ЧАТ === -->
-<style>
-  #chat-btn {
-    position: fixed; right: 20px; bottom: 20px; z-index: 9999;
-    background: #F97316; color: #0F1115; border: none; border-radius: 4px;
-    padding: 12px 18px; font-family: inherit; font-weight: 700; font-size: 14px;
-    cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-  }
-  #chat-box {
-    display: none; position: fixed; right: 20px; bottom: 76px; z-index: 9999;
-    width: 330px; max-width: calc(100vw - 40px); height: 420px;
-    background: #14171C; border: 1px solid #2A303B; border-radius: 6px;
-    flex-direction: column; overflow: hidden; box-shadow: 0 12px 36px rgba(0,0,0,0.6);
-  }
-  #chat-head {
-    background: #1B2028; padding: 12px 14px; border-bottom: 1px solid #2A303B;
-    display: flex; justify-content: space-between; align-items: center;
-    color: #F3F4F6; font-weight: 600; font-size: 14px;
-  }
-  #chat-msgs {
-    flex: 1; padding: 12px; overflow-y: auto; display: flex;
-    flex-direction: column; gap: 8px; font-size: 13px;
-  }
-  .c-msg { max-width: 82%; padding: 8px 11px; border-radius: 4px; line-height: 1.4; }
-  .c-client { align-self: flex-end; background: #F97316; color: #0F1115; font-weight: 500; }
-  .c-admin { align-self: flex-start; background: #232933; color: #E5E7EB; border: 1px solid #323A46; }
-  #chat-form { display: flex; border-top: 1px solid #2A303B; }
-  #chat-input {
-    flex: 1; background: #0F1115; border: none; color: #fff;
-    padding: 12px; font-size: 13px; outline: none;
-  }
-  #chat-send {
-    background: #F97316; color: #0F1115; border: none; padding: 0 16px;
-    font-weight: 700; cursor: pointer;
-  }
-</style>
-
-<button id="chat-btn">Чат с инженером</button>
-<div id="chat-box">
-  <div id="chat-head">
-    <span>Инженер онлайн</span>
-    <span id="chat-close" style="cursor:pointer;opacity:0.7;">✕</span>
-  </div>
-  <div id="chat-msgs">
-    <div class="c-msg c-admin">Здравствуйте! Подскажите тип объекта и какие системы нужны — ответим в течение 5 минут.</div>
-  </div>
-  <form id="chat-form">
-    <input id="chat-input" type="text" placeholder="Ваш вопрос..." autocomplete="off" required />
-    <button id="chat-send" type="submit">→</button>
-  </form>
-  <a href="https://t.me/inzhsistem_admin_bot" target="_blank" rel="noopener" class="tg-direct-link" style="display:block;text-align:center;padding:8px;background:#1B2028;border-top:1px solid #2A303B;color:#F97316;font-size:12px;font-weight:600;text-decoration:none;">Написать в Telegram →</a>
-</div>
-
-<script>
-  const API_URL = "https://inzhsistem-bot.farruh270707.workers.dev";
-
-  window.SITE_CONFIG = {};
-  fetch(`${API_URL}/api/config`)
-    .then(r => r.json())
-    .then(cfg => {
-      window.SITE_CONFIG = cfg;
-      document.querySelectorAll('a[href^="tel:"]').forEach(el => {
-        el.href = `tel:${cfg.phone.replace(/[^+\d]/g, '')}`;
-        el.textContent = cfg.phone;
-      });
-    })
-    .catch(() => {});
-
-  window.sendLeadToBot = async function(payload) {
-    await fetch(`${API_URL}/api/lead`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-  };
-
-  const sessionId = localStorage.getItem("inzh_chat_id") || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
-  localStorage.setItem("inzh_chat_id", sessionId);
-  const tgCode = localStorage.getItem("inzh_tg_code") || Math.random().toString(36).slice(2, 8);
-  localStorage.setItem("inzh_tg_code", tgCode);
-  document.querySelectorAll(".tg-direct-link").forEach(el => { el.href = "https://t.me/inzhsistem_admin_bot?start=tg_" + tgCode; });
-
-  const chatBtn = document.getElementById("chat-btn");
-  const chatBox = document.getElementById("chat-box");
-  const chatMsgs = document.getElementById("chat-msgs");
-  const chatInput = document.getElementById("chat-input");
-  let pollTimer = null;
-
-  function renderChat(history) {
-    if (!history || !history.length) return;
-    chatMsgs.innerHTML = history.map(m =>
-      `<div class="c-msg ${m.from === 'client' ? 'c-client' : 'c-admin'}">${m.text.replace(/</g, '&lt;')}</div>`
-    ).join("");
-    chatMsgs.scrollTop = chatMsgs.scrollHeight;
-  }
-
-  async function pollChat() {
-    try {
-      const r = await fetch(`${API_URL}/api/chat/poll?sessionId=${sessionId}`);
-      const d = await r.json();
-      renderChat(d.history);
-    } catch {}
-  }
-
-  chatBtn.onclick = () => {
-    const open = chatBox.style.display === "flex";
-    chatBox.style.display = open ? "none" : "flex";
-    if (!open) { pollChat(); pollTimer = setInterval(pollChat, 2500); }
-    else clearInterval(pollTimer);
-  };
-  document.getElementById("chat-close").onclick = () => {
-    chatBox.style.display = "none"; clearInterval(pollTimer);
-  };
-
-  document.getElementById("chat-form").onsubmit = async (e) => {
-    e.preventDefault();
-    const text = chatInput.value.trim();
-    if (!text) return;
-    chatInput.value = "";
-    const div = document.createElement("div");
-    div.className = "c-msg c-client";
-    div.textContent = text;
-    chatMsgs.appendChild(div);
-    chatMsgs.scrollTop = chatMsgs.scrollHeight;
-    try {
-      const r = await fetch(`${API_URL}/api/chat/send`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId, text })
-      });
-      const d = await r.json();
-      if (d && d.history) renderChat(d.history);
-    } catch {}
-  };
-</script>
-
 </body>
 </html>
