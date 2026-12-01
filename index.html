@@ -1613,6 +1613,19 @@
   <script>
     const API_URL = "https://inzhsistem-bot.farruh270707.workers.dev";
 
+  try {
+    let visitorId = localStorage.getItem("inzh_visitor_id");
+    if (!visitorId) {
+      visitorId = "v_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+      localStorage.setItem("inzh_visitor_id", visitorId);
+    }
+    fetch(`${API_URL}/api/visit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ visitorId })
+    }).catch(() => {});
+  } catch {}
+
     // Theme Switcher (Dark Default / Light Mode)
     const themeToggle = document.getElementById("theme-toggle");
     themeToggle.onclick = () => {
