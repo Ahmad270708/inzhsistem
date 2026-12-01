@@ -1,7 +1,7 @@
 ﻿{
-    "versionCode":  2,
-    "versionName":  "1.1.0",
+    "versionCode":  3,
+    "versionName":  "1.1.1",
     "apkUrl":  "https://ahmad270708.github.io/inzhsistem/app/inzhsistem.apk",
-    "changelog":  "Дизайн в стиле сайта, витрина услуг с ценами, интерактивный калькулятор сметы, реальная галерея работ и подписи Менеджер/Инженер в чате.",
+    "changelog":  "Исправлен контактный номер телефона (+7 (905) 419-65-56).",
     "forceUpdate":  false
 }
