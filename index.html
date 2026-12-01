@@ -2091,19 +2091,34 @@
       return escHtml(str);
     }
 
-    function renderChat(history) {
+    let lastChatSignature = "";
+
+    function renderChat(history, forceScroll = false) {
       if (!history || !history.length) return;
+      const sig = history.map(m => `${m.id || ''}:${m.from}:${m.author_role || ''}:${m.time}:${m.text}`).join("|");
+      if (!forceScroll && sig === lastChatSignature) return;
+
+      const isFirstRender = lastChatSignature === "";
+      const isAtBottom = (chatMsgs.scrollHeight - chatMsgs.scrollTop - chatMsgs.clientHeight) < 80;
+      const prevScrollTop = chatMsgs.scrollTop;
+      lastChatSignature = sig;
+
       chatMsgs.innerHTML = history.map(m => {
         if (m.from === 'client') {
           return `<div class="c-msg c-client">${formatChatMessageHtml(m.text)}</div>`;
         }
-        const isEngineer = m.authorRole === 'engineer';
+        const isEngineer = m.author_role === 'engineer' || m.author_label === 'Инженер';
         const roleBadge = isEngineer
           ? `<div class="c-role c-role-engineer"><span class="c-role-dot"></span>Инженер</div>`
           : `<div class="c-role c-role-ai">Менеджер</div>`;
         return `<div class="c-msg c-admin">${roleBadge}${formatChatMessageHtml(m.text)}</div>`;
       }).join("");
-      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+
+      if (forceScroll || isFirstRender || isAtBottom) {
+        chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      } else {
+        chatMsgs.scrollTop = prevScrollTop;
+      }
     }
 
     async function pollChat() {
@@ -2149,7 +2164,7 @@
           body: JSON.stringify({ sessionId, text })
         });
         const d = await r.json();
-        if (d && d.history) renderChat(d.history);
+        if (d && d.history) renderChat(d.history, true);
       } catch {}
     };
   </script>
