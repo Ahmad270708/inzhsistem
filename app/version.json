@@ -1,7 +1,7 @@
 ﻿{
-    "versionCode":  3,
-    "versionName":  "1.2.0",
+    "versionCode":  4,
+    "versionName":  "1.2.1",
     "apkUrl":  "https://ahmad270708.github.io/inzhsistem/app/inzhsistem.apk",
-    "changelog":  "Гибридный WebView-режим 1-в-1 как сайт: все услуги, калькулятор, галерея работ, чат с ИИ и инженером, загрузка фото и автообновление.",
+    "changelog":  "Очищен проект, усилена защита от кэширования обновлений (version.json и APK), чистый WebView-каркас 1-в-1 как сайт.",
     "forceUpdate":  false
 }
