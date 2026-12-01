@@ -1108,7 +1108,7 @@
       </nav>
 
       <div class="header-actions">
-        <a href="tel:+79990000000" class="header-phone">+7 (999) 000-00-00</a>
+        <a href="tel:+79054196556" class="header-phone">+7 (905) 419-65-56</a>
         <a href="#quiz" class="btn btn-primary btn-sm">Рассчитать смету</a>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему" title="Светлая / Тёмная тема">
           <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -1125,7 +1125,7 @@
       <a href="#quiz">Калькулятор стоимости</a>
       <a href="#process">Этапы работы</a>
       <a href="#contacts">Контакты</a>
-      <a href="tel:+79990000000" class="header-phone" style="display:block;padding:8px 0;">+7 (999) 000-00-00</a>
+      <a href="tel:+79054196556" class="header-phone" style="display:block;padding:8px 0;">+7 (905) 419-65-56</a>
     </div>
   </header>
 
@@ -1523,7 +1523,7 @@
             <p id="quiz-summary" style="color:var(--text-secondary);font-size:14px;margin-top:8px;"></p>
             <div class="quiz-inputs">
               <input type="text" id="quiz-name" class="input-field" placeholder="Ваше имя" required />
-              <input type="tel" id="quiz-phone" class="input-field" placeholder="+7 (999) 000-00-00" required />
+              <input type="tel" id="quiz-phone" class="input-field" placeholder="+7 (905) 419-65-56" required />
             </div>
             <div class="quiz-nav">
               <button type="button" class="btn btn-secondary quiz-prev">← Назад</button>
@@ -1586,7 +1586,7 @@
           <div class="section-badge">Прямая связь</div>
           <h2 class="section-title" style="margin-bottom:8px;">Обсудите задачу с инженером</h2>
           <p style="color:var(--text-secondary);max-width:480px;">Подскажем оптимальное решение под ваш бюджет, подготовим коммерческое предложение и организуем выезд на объект.</p>
-          <a href="tel:+79990000000" class="contacts-phone">+7 (999) 000-00-00</a>
+          <a href="tel:+79054196556" class="contacts-phone">+7 (905) 419-65-56</a>
           <div style="display:flex;flex-wrap:wrap;gap:12px;">
             <a href="https://t.me/inzhsistem_admin_bot" target="_blank" rel="noopener" class="btn btn-primary tg-direct-link">Написать в Telegram →</a>
             <a href="mailto:info@inzhsistem-demo.ru" class="btn btn-secondary">info@inzhsistem-demo.ru</a>
@@ -1740,12 +1740,6 @@
       .then(r => r.json())
       .then(cfg => {
         window.SITE_CONFIG = cfg;
-        if (cfg.phone) {
-          document.querySelectorAll('a[href^="tel:"]').forEach(el => {
-            el.href = `tel:${cfg.phone.replace(/[^+\d]/g, '')}`;
-            el.textContent = cfg.phone;
-          });
-        }
       })
       .catch(() => {});
 
@@ -1758,14 +1752,15 @@
       el.href = "https://t.me/inzhsistem_admin_bot?start=tg_" + tgCode;
     });
 
-    fetch(`${API_URL}/api/settings`)
+    fetch(`${API_URL}/api/settings`, { cache: "no-store" })
       .then(r => r.json())
       .then(s => {
         if (!s || typeof s !== "object") return;
-        if (s.phone) {
+        const phoneVal = s.phone_display || s.phone;
+        if (phoneVal) {
           document.querySelectorAll('a[href^="tel:"]').forEach(el => {
-            el.href = `tel:${s.phone.replace(/[^+\d]/g, '')}`;
-            el.textContent = s.phone;
+            el.href = `tel:${s.phone_raw || phoneVal.replace(/[^+\d]/g, '')}`;
+            el.textContent = phoneVal;
           });
         }
         if (s.telegram_url) {
