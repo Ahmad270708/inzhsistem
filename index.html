@@ -43,6 +43,20 @@
       --shadow-md: 0 18px 40px -12px rgba(0, 0, 0, 0.55), 0 0 24px -8px rgba(37, 99, 235, 0.22);
       --shadow-lg: 0 28px 70px -16px rgba(0, 0, 0, 0.72);
       --section-glow: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(37, 99, 235, 0.11), transparent 70%);
+      --hero-overlay: linear-gradient(95deg, rgba(7, 11, 20, 0.94) 0%, rgba(7, 11, 20, 0.8) 55%, rgba(7, 11, 20, 0.52) 100%);
+      --sec-overlay: linear-gradient(180deg, rgba(7, 11, 20, 0.9) 0%, rgba(7, 11, 20, 0.82) 50%, rgba(7, 11, 20, 0.92) 100%);
+      --hero-text: #F8FAFC;
+      --hero-sub: #CBD5E1;
+      --hero-accent: #60A5FA;
+      --hero-badge-bg: rgba(37, 99, 235, 0.22);
+      --hero-badge-border: rgba(96, 165, 250, 0.4);
+      --hero-badge-text: #93C5FD;
+      --hero-sec-btn-bg: rgba(255, 255, 255, 0.08);
+      --hero-sec-btn-border: rgba(255, 255, 255, 0.24);
+      --monitor-bg: rgba(13, 20, 36, 0.64);
+      --monitor-border: rgba(255, 255, 255, 0.16);
+      --monitor-tile-bg: rgba(255, 255, 255, 0.06);
+      --monitor-tile-border: rgba(255, 255, 255, 0.1);
       --footer-bg: #05080F;
       --radius-lg: 18px;
       --radius-md: 12px;
@@ -51,11 +65,11 @@
 
     /* Light Mode */
     [data-theme="light"] {
-      --bg-base: #F1F5F9;
+      --bg-base: #F8FAFC;
       --bg-surface: #FFFFFF;
       --bg-card: rgba(255, 255, 255, 0.92);
       --bg-subtle: #E2E8F0;
-      --bg-header: rgba(241, 245, 249, 0.82);
+      --bg-header: rgba(248, 250, 252, 0.86);
       --border-subtle: rgba(15, 23, 42, 0.09);
       --border-strong: rgba(15, 23, 42, 0.2);
       --accent: #1D4ED8;
@@ -73,6 +87,20 @@
       --shadow-md: 0 18px 40px -12px rgba(15, 23, 42, 0.12), 0 0 20px -6px rgba(29, 78, 216, 0.14);
       --shadow-lg: 0 26px 60px -16px rgba(15, 23, 42, 0.16);
       --section-glow: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(29, 78, 216, 0.07), transparent 70%);
+      --hero-overlay: linear-gradient(95deg, rgba(248, 250, 252, 0.94) 0%, rgba(248, 250, 252, 0.86) 55%, rgba(241, 245, 249, 0.72) 100%);
+      --sec-overlay: linear-gradient(180deg, rgba(248, 250, 252, 0.92) 0%, rgba(241, 245, 249, 0.85) 50%, rgba(248, 250, 252, 0.94) 100%);
+      --hero-text: #0F172A;
+      --hero-sub: #475569;
+      --hero-accent: #1D4ED8;
+      --hero-badge-bg: rgba(29, 78, 216, 0.1);
+      --hero-badge-border: rgba(29, 78, 216, 0.25);
+      --hero-badge-text: #1D4ED8;
+      --hero-sec-btn-bg: rgba(255, 255, 255, 0.88);
+      --hero-sec-btn-border: rgba(15, 23, 42, 0.18);
+      --monitor-bg: rgba(255, 255, 255, 0.82);
+      --monitor-border: rgba(15, 23, 42, 0.12);
+      --monitor-tile-bg: rgba(241, 245, 249, 0.88);
+      --monitor-tile-border: rgba(15, 23, 42, 0.08);
       --footer-bg: #E2E8F0;
     }
 
@@ -164,11 +192,29 @@
     }
     .btn-sm { padding: 10px 18px; font-size: 14px; }
 
-    /* Sections with Seamless Glow Transitions */
+    /* Sections with Thematic Photo Backgrounds */
     .section {
       padding: 104px 0;
       position: relative;
+      overflow: hidden;
       background-image: var(--section-glow);
+    }
+    .sec-photo-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(7px);
+      transform: scale(1.06);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .sec-photo-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--sec-overlay);
+      transition: background 0.25s ease;
     }
     .section::before {
       content: '';
@@ -179,6 +225,7 @@
       width: min(920px, 85%);
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+      z-index: 2;
     }
     .section-badge {
       display: inline-flex;
@@ -315,12 +362,11 @@
     .hero {
       position: relative;
       padding: 92px 0 108px;
-      background-image:
-        linear-gradient(95deg, rgba(7, 11, 20, 0.94) 0%, rgba(7, 11, 20, 0.78) 55%, rgba(7, 11, 20, 0.48) 100%),
-        url('./img/hero-bg.jpg');
+      background-image: var(--hero-overlay), url('./img/hero-bg.jpg');
       background-size: cover;
       background-position: center;
-      color: #F8FAFC;
+      color: var(--hero-text);
+      transition: color 0.25s ease;
     }
     .hero::after {
       content: '';
@@ -339,61 +385,60 @@
       align-items: center;
     }
     .hero .section-badge {
-      background: rgba(37, 99, 235, 0.22);
-      border-color: rgba(96, 165, 250, 0.4);
-      color: #93C5FD;
+      background: var(--hero-badge-bg);
+      border-color: var(--hero-badge-border);
+      color: var(--hero-badge-text);
     }
     .hero h1 {
       font-size: clamp(32px, 4.4vw, 52px);
       font-weight: 800;
       line-height: 1.1;
       margin-bottom: 20px;
-      color: #F8FAFC;
+      color: var(--hero-text);
     }
-    .hero h1 span { color: #60A5FA; }
+    .hero h1 span { color: var(--hero-accent); }
     .hero-desc {
       font-size: 17px;
-      color: #CBD5E1;
+      color: var(--hero-sub);
       margin-bottom: 30px;
       max-width: 560px;
     }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
     .hero .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.24);
-      color: #F8FAFC;
+      background: var(--hero-sec-btn-bg);
+      border-color: var(--hero-sec-btn-border);
+      color: var(--hero-text);
       backdrop-filter: blur(8px);
     }
     .hero .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: #60A5FA;
-      color: #FFFFFF;
+      border-color: var(--accent-bright);
+      color: var(--accent-bright);
     }
     .hero-metrics {
       display: flex;
       flex-wrap: wrap;
       gap: 28px;
       padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid var(--border-subtle);
     }
     .metric-item strong {
       display: block;
       font-family: 'JetBrains Mono', monospace;
       font-size: 24px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--hero-text);
     }
-    .metric-item span { font-size: 13px; color: #CBD5E1; }
+    .metric-item span { font-size: 13px; color: var(--hero-sub); }
 
     /* Hero Glassmorphism Monitoring Card */
     .monitor-card {
-      background: rgba(13, 20, 36, 0.62);
+      background: var(--monitor-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--monitor-border);
       border-radius: 20px;
       padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--shadow-lg);
     }
     .monitor-head {
       display: flex;
@@ -401,17 +446,17 @@
       justify-content: space-between;
       padding-bottom: 14px;
       margin-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .monitor-title { font-size: 14px; font-weight: 700; color: #F8FAFC; }
+    .monitor-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.18);
-      color: #34D399;
+      background: var(--status-ok-soft);
+      color: var(--status-ok);
       font-size: 12px;
       font-weight: 600;
     }
@@ -419,7 +464,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #10B981;
+      background: var(--status-ok);
       animation: pulseDot 2s infinite;
     }
     @keyframes pulseDot {
@@ -430,25 +475,25 @@
     .sys-tile {
       padding: 14px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--monitor-tile-bg);
+      border: 1px solid var(--monitor-tile-border);
       transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .sys-tile:hover { border-color: rgba(96, 165, 250, 0.45); background: rgba(255, 255, 255, 0.1); }
+    .sys-tile:hover { border-color: var(--accent-border); }
     .sys-tile-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .sys-icon {
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background: rgba(37, 99, 235, 0.22);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #93C5FD;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-bright);
       display: grid;
       place-items: center;
     }
-    .sys-live { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #34D399; }
-    .sys-name { font-weight: 700; font-size: 13px; color: #F8FAFC; margin-bottom: 2px; }
-    .sys-sub { font-size: 12px; color: #CBD5E1; }
+    .sys-live { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--status-ok); }
+    .sys-name { font-weight: 700; font-size: 13px; color: var(--text-primary); margin-bottom: 2px; }
+    .sys-sub { font-size: 12px; color: var(--text-secondary); }
 
     /* Services Bento Grid */
     .bento-grid {
@@ -1018,7 +1063,7 @@
         <div class="monitor-head">
           <div>
             <div class="monitor-title">Мониторинг инженерного контура</div>
-            <div style="font-size:12px;color:#94A3B8;">Комплексное оснащение объекта</div>
+            <div style="font-size:12px;color:var(--text-muted);">Комплексное оснащение объекта</div>
           </div>
           <span class="status-pill">
             <span class="status-dot"></span>
@@ -1077,6 +1122,7 @@
 
   <!-- Services -->
   <section class="section" id="services">
+    <div class="sec-photo-bg" style="background-image:url('./img/service-sks.jpg');"></div>
     <div class="container">
       <div class="reveal">
         <div class="section-badge">Компетенции</div>
@@ -1193,6 +1239,7 @@
 
   <!-- Gallery Showcase -->
   <section class="section" id="gallery">
+    <div class="sec-photo-bg" style="background-image:url('./img/service-cctv.jpg');"></div>
     <div class="container">
       <div class="reveal">
         <div class="section-badge">Портфолио</div>
@@ -1201,7 +1248,11 @@
       </div>
 
       <div class="gallery-filters" id="gallery-filters">
-        <button class="filter-pill active" data-cat="all">Все</button>
+        <button class="filter-pill active" data-cat="all">Все работы</button>
+        <button class="filter-pill" data-cat="cctv">Видеонаблюдение</button>
+        <button class="filter-pill" data-cat="skud">СКУД</button>
+        <button class="filter-pill" data-cat="aps">АПС (Пожарная сигнализация)</button>
+        <button class="filter-pill" data-cat="sks">СКС и ЛВС</button>
       </div>
 
       <div id="gallery-container" class="gallery-grid"></div>
@@ -1222,7 +1273,7 @@
 
   <!-- Interactive 4-Step Quiz -->
   <section class="section quiz-section" id="quiz">
-    <div class="quiz-bg-blur"></div>
+    <div class="sec-photo-bg" style="background-image:url('./img/service-aps.jpg');"></div>
     <div class="container">
       <div class="reveal">
         <div class="section-badge">Расчёт стоимости</div>
@@ -1358,6 +1409,7 @@
 
   <!-- Process Timeline -->
   <section class="section" id="process">
+    <div class="sec-photo-bg" style="background-image:url('./img/service-skud.jpg');"></div>
     <div class="container">
       <div class="reveal">
         <div class="section-badge">Прозрачный регламент</div>
@@ -1391,6 +1443,7 @@
 
   <!-- Contacts Section -->
   <section class="section" id="contacts">
+    <div class="sec-photo-bg" style="background-image:url('./img/hero-bg.jpg');"></div>
     <div class="container">
       <div class="eng-card contacts-card reveal">
         <div>
@@ -1543,17 +1596,27 @@
     const lbCap = document.getElementById("lightbox-cap");
     let allGalleryItems = [];
 
+    function matchesGalleryCategory(item, filterKey) {
+      if (filterKey === "all") return true;
+      const cat = String(item.category || "").toLowerCase();
+      const cap = String(item.caption || "").toLowerCase();
+      const hay = cat + " " + cap;
+      if (filterKey === "cctv") return /видео|cctv|камер/.test(hay);
+      if (filterKey === "skud") return /скуд|доступ|турникет|домофон/.test(hay);
+      if (filterKey === "aps") return /пожар|апс|соуэ/.test(hay);
+      if (filterKey === "sks") return /скс|лвс|сет|оптик|wi-fi|сервер/.test(hay);
+      return cat.includes(filterKey);
+    }
+
     function renderGallery(category = "all") {
-      const items = category === "all"
-        ? allGalleryItems
-        : allGalleryItems.filter(i => (i.category || "Объекты") === category);
+      const items = allGalleryItems.filter(i => matchesGalleryCategory(i, category));
 
       if (!items.length) {
         galleryContainer.style.display = "block";
         galleryContainer.innerHTML = `
           <div class="gallery-empty">
-            <div style="font-size:18px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">Фотоотчёты скоро появятся</div>
-            <p style="font-size:14px;">Инженеры уже добавляют свежие объекты в галерею. Вы можете запросить примеры работ по вашей задаче в чате.</p>
+            <div style="font-size:18px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">В этом разделе скоро появятся новые объекты</div>
+            <p style="font-size:14px;">Инженеры уже добавляют свежие фотоотчёты. Вы можете запросить примеры работ по вашей задаче в чате.</p>
           </div>`;
         return;
       }
@@ -1585,6 +1648,14 @@
       });
     }
 
+    galleryFilters.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.onclick = () => {
+        galleryFilters.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGallery(btn.dataset.cat);
+      };
+    });
+
     document.getElementById("lightbox-close").onclick = () => lightbox.classList.remove("open");
     lightbox.onclick = (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); };
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.classList.remove("open"); });
@@ -1593,21 +1664,6 @@
       .then(r => r.json())
       .then(data => {
         allGalleryItems = Array.isArray(data) ? data : (data.items || []);
-        const cats = [...new Set(allGalleryItems.map(i => i.category || "Объекты"))];
-        cats.forEach(c => {
-          const btn = document.createElement("button");
-          btn.className = "filter-pill";
-          btn.dataset.cat = c;
-          btn.textContent = c;
-          galleryFilters.appendChild(btn);
-        });
-        galleryFilters.querySelectorAll(".filter-pill").forEach(btn => {
-          btn.onclick = () => {
-            galleryFilters.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            renderGallery(btn.dataset.cat);
-          };
-        });
         renderGallery("all");
       })
       .catch(() => renderGallery("all"));
