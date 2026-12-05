@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmad270708.github.io/inzhsistem/sitemap.xml
