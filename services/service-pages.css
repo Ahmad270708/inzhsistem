@@ -1129,3 +1129,58 @@
   .faq-grid, .work-stage-list { grid-template-columns: 1fr; }
   .faq-item { padding: 20px; }
 }
+
+/* ------------------------------------------------------------------
+   Full-width service blocks on desktop.
+   Everything here is scoped to >= 769px (or explicit PC view mode),
+   so the mobile layout at <= 768px stays byte-for-byte unchanged.
+   ------------------------------------------------------------------ */
+@media (min-width: 769px) {
+  .service-hero-inner { grid-template-columns: 1fr; }
+  .service-hero-inner > * { grid-column: 1 / -1; min-width: 0; }
+  .service-photo-main { width: 100%; max-width: 100%; }
+
+  .section > .container > .reveal:first-child:not(.contacts-card) {
+    display: block;
+    width: 100%;
+    max-width: none;
+  }
+
+  .service-card,
+  .table-wrap,
+  .work-stages,
+  .work-stage-list,
+  .faq-grid,
+  .faq-item {
+    width: 100%;
+    max-width: none;
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .service-card > *,
+  .faq-item > * { min-width: 0; }
+}
+
+/* Same fix when PC view mode is forced explicitly. */
+html[data-view="desktop"] .service-hero-inner { grid-template-columns: 1fr; }
+html[data-view="desktop"] .service-hero-inner > * { grid-column: 1 / -1; min-width: 0; }
+html[data-view="desktop"] .service-photo-main { width: 100%; max-width: 100%; }
+html[data-view="desktop"] .section > .container > .reveal:first-child:not(.contacts-card) {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+html[data-view="desktop"] .service-card,
+html[data-view="desktop"] .table-wrap,
+html[data-view="desktop"] .work-stages,
+html[data-view="desktop"] .work-stage-list,
+html[data-view="desktop"] .faq-grid,
+html[data-view="desktop"] .faq-item {
+  width: 100%;
+  max-width: none;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+html[data-view="desktop"] .service-card > *,
+html[data-view="desktop"] .faq-item > * { min-width: 0; }
